@@ -3,6 +3,8 @@
 	import { t, tFormat } from '$lib/i18n';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { animalService } from '$lib/services/animals';
+	import { settings } from '$lib/services/settings.svelte';
+	import { standMode, qrTriggerLabel } from '$lib/services/standMode.svelte';
 	import type { AnimalSummary } from '$lib/data/types';
 
 	/**
@@ -22,6 +24,7 @@
 
 	const listPath = $derived(`/adopt/${kind}`);
 	const browseAll = $derived(kind === 'cat' ? t('featured.browseCats') : t('featured.browseDogs'));
+	const qrLabel = $derived(qrTriggerLabel(settings.locale));
 
 	/**
 	 * The animals either side of this one, wrapping round at both ends.
@@ -74,16 +77,52 @@
 
 <div class="detail__aside-actions">
 	{#if !animal.isAdopted}
-		<a
-			href={localePath(`/apply?animal=${animal.name}`)}
-			class="btn btn--primary btn--lg detail__apply-btn"
-			data-testid="apply-top-link"
-		>
-			<!-- The name is inside the string, not appended to it: German and Dutch
-				 want it in front, and a button that says who it is about is worth
-				 more than one that could be about anyone. -->
-			{tFormat('detail.applyAdoption', { name: animal.name })}
-		</a>
+		<div class="detail__apply-row">
+			<a
+				href={localePath(`/apply?animal=${animal.name}`)}
+				class="btn btn--primary btn--lg detail__apply-btn"
+				data-testid="apply-top-link"
+				onclick={(e) => standMode.handleStandOnlyClick(e)}
+			>
+				<!-- The name is inside the string, not appended to it: German and Dutch
+					 want it in front, and a button that says who it is about is worth
+					 more than one that could be about anyone. -->
+				{tFormat('detail.applyAdoption', { name: animal.name })}
+			</a>
+			<button
+				type="button"
+				class="detail__qr-btn"
+				aria-label={qrLabel}
+				title={qrLabel}
+				data-testid="animal-qr-btn"
+				onclick={() => standMode.openModal()}
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect width="5" height="5" x="3" y="3" rx="1" />
+					<rect width="5" height="5" x="16" y="3" rx="1" />
+					<rect width="5" height="5" x="3" y="16" rx="1" />
+					<path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+					<path d="M21 21v.01" />
+					<path d="M12 7v3a2 2 0 0 1-2 2H7" />
+					<path d="M3 12h.01" />
+					<path d="M12 3h.01" />
+					<path d="M12 16v.01" />
+					<path d="M16 12h1" />
+					<path d="M21 12v.01" />
+					<path d="M12 21v-1" />
+				</svg>
+			</button>
+		</div>
 	{/if}
 
 	{#if siblings}
@@ -198,13 +237,47 @@
 		white-space: nowrap;
 	}
 
-	.detail__apply-btn {
-		width: 100%;
-		text-align: center;
+	.detail__apply-row {
+		display: flex;
+		align-items: stretch;
+		gap: var(--space-sm);
 		/* 32px clear of what follows. The three below it are ways to look at other
 		   animals; this one is the reason the page exists, and standing eight pixels off
 		   them it read as the first of four rather than as its own thing.
 		   Written against the row gap so the total stays 32 if that gap ever changes. */
 		margin-bottom: calc(var(--space-xl) - var(--space-sm));
+	}
+
+	.detail__apply-btn {
+		flex: 1;
+		min-width: 0;
+		text-align: center;
+	}
+
+	.detail__qr-btn {
+		flex-shrink: 0;
+		min-width: 56px;
+		min-height: 64px;
+		padding: 0 var(--space-md);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-bg-card);
+		color: var(--color-text-muted);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform var(--transition-spring),
+			box-shadow var(--transition-normal),
+			color var(--transition-fast);
+	}
+
+	.detail__qr-btn:hover,
+	.detail__qr-btn:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-lg);
+		color: var(--color-primary);
 	}
 </style>

@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { t, type TranslationKey } from '$lib/i18n';
 	import { settings } from '$lib/services/settings.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import type { IconName } from '$lib/components/ui/icons';
 
@@ -92,7 +93,10 @@
 	class:header__link--active={isApplyActive}
 	class:header__cta--active={isApplyActive}
 	aria-current={isApplyActive ? 'page' : undefined}
-	onclick={onNavigate}
+	onclick={(e) => {
+		onNavigate();
+		standMode.handleStandOnlyClick(e);
+	}}
 	data-testid="nav-apply-now-link"
 >
 	<Icon name="application" size="1.05rem" class="header__link-icon" />

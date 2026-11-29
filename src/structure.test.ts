@@ -67,7 +67,7 @@ const OVERSIZED: Record<string, number> = {
 	'src/lib/components/ui/Minimap.svelte': 380,
 	'src/lib/components/apply/ApplyForm.svelte': 351,
 	'src/lib/components/animal/AnimalCard.svelte': 337,
-	'src/routes/+layout.svelte': 321,
+	'src/routes/+layout.svelte': 331,
 	'src/lib/components/ui/Carousel.svelte': 309
 };
 

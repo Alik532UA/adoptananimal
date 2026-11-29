@@ -76,9 +76,9 @@
 - **Доступність (WCAG 2.2 AA):** семантичний HTML, клавіатурна доступність,
   `aria-label` для кнопок-піктограм, підтримка `prefers-reduced-motion`,
   skip-link у `+layout.svelte`. Автоперевірка — `tests/a11y.spec.ts`.
-- **Тести:** Vitest під `src/`, Playwright — **дванадцять** файлів у `tests/`
-  (`a11y`, `beta-checklist`, `favorites`, `fluid-sizing`, `i18n`, `journey`, `scrollbar`,
-  `skin-overrides`, `testids`, `toast`, `touch-targets`, `ui`). Playwright спершу робить
+- **Тести:** Vitest під `src/`, Playwright — **тринадцять** файлів у `tests/`
+  (`a11y`, `beta-checklist`, `favorites`, `fluid-sizing`, `i18n`, `journey`, `qr-stand`,
+  `scrollbar`, `skin-overrides`, `testids`, `toast`, `touch-targets`, `ui`). Playwright спершу робить
   `build`, тобто перевіряє **зібраний** сайт.
 - **Вердикт `npm run lint` — це код виходу, а не рядок у виводі.** Скрипт це
   `npm run lint:format && npm run lint:code`; коли падає prettier, ESLint не
@@ -94,7 +94,7 @@
 ```
 npm run check        # svelte-check, має бути 0 помилок
 npm run lint         # prettier --check + eslint, має бути 0 помилок
-npm run check:discovery # чи раннери досі беруть усі 53 + 12 файлів перевірок
+npm run check:discovery # чи раннери досі беруть усі 55 + 13 файлів перевірок
 npm test             # юніт-інваріанти (Vitest)
 npm run check:i18n   # паритет ключів у чотирьох мовах
 npm run build        # збірка

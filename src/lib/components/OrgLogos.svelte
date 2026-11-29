@@ -2,6 +2,7 @@
 	import { withBase } from '$lib/utils/withBase';
 	import { t } from '$lib/i18n';
 	import { handleEmailClick } from '$lib/utils/emailAction';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { ORGANIZATIONS, SOCIAL_NAMES } from '$lib/data/organizations';
 
 	/**
@@ -102,10 +103,12 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						class="org-logos__social"
-						onclick={(e) =>
-							social.url.startsWith('mailto:')
-								? handleEmailClick(e, social.url.slice('mailto:'.length))
-								: undefined}
+						onclick={(e) => {
+							if (!social.url.startsWith('mailto:')) return;
+							if (!standMode.handleContactClick(e)) {
+								handleEmailClick(e, social.url.slice('mailto:'.length));
+							}
+						}}
 						title="{org.name} — {SOCIAL_NAMES[social.id] ?? social.id}"
 						data-testid="{scope}-org-{org.id}-{social.id}-link"
 					>

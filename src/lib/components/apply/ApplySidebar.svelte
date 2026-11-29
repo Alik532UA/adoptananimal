@@ -2,7 +2,11 @@
 	import { t } from '$lib/i18n';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ADOPTION_EMAIL } from '$lib/config';
+	import { settings } from '$lib/services/settings.svelte';
+	import { standMode, qrTriggerLabel } from '$lib/services/standMode.svelte';
 	import { handleEmailClick } from '$lib/utils/emailAction';
+
+	const qrLabel = $derived(qrTriggerLabel(settings.locale));
 </script>
 
 <aside class="apply__sidebar">
@@ -47,14 +51,53 @@
 		<p class="contact-text">{t('apply.contact.text')}</p>
 		<!-- Stays an <a href="mailto:"> so it still works without JS; the handler
 						 copies the address and offers to open the mail app instead. -->
-		<a
-			href="mailto:{ADOPTION_EMAIL}"
-			class="contact-email"
-			onclick={(e) => handleEmailClick(e, ADOPTION_EMAIL)}
-			data-testid="apply-contact-email-link"
-		>
-			<strong>{ADOPTION_EMAIL}</strong>
-		</a>
+		<div class="contact-row">
+			<a
+				href="mailto:{ADOPTION_EMAIL}"
+				class="contact-email"
+				onclick={(e) => {
+					if (!standMode.handleContactClick(e)) {
+						handleEmailClick(e, ADOPTION_EMAIL);
+					}
+				}}
+				data-testid="apply-contact-email-link"
+			>
+				<strong>{ADOPTION_EMAIL}</strong>
+			</a>
+			<button
+				type="button"
+				class="contact-qr-btn"
+				aria-label={qrLabel}
+				title={qrLabel}
+				data-testid="apply-qr-btn"
+				onclick={() => standMode.openModal()}
+			>
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect width="5" height="5" x="3" y="3" rx="1" />
+					<rect width="5" height="5" x="16" y="3" rx="1" />
+					<rect width="5" height="5" x="3" y="16" rx="1" />
+					<path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+					<path d="M21 21v.01" />
+					<path d="M12 7v3a2 2 0 0 1-2 2H7" />
+					<path d="M3 12h.01" />
+					<path d="M12 3h.01" />
+					<path d="M12 16v.01" />
+					<path d="M16 12h1" />
+					<path d="M21 12v.01" />
+					<path d="M12 21v-1" />
+				</svg>
+			</button>
+		</div>
 	</div>
 </aside>
 
@@ -120,6 +163,12 @@
 		font-size: 0.9rem;
 		margin-bottom: var(--space-md);
 	}
+	.contact-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-sm);
+	}
 	.contact-email {
 		display: block;
 		font-size: 1.1rem;
@@ -128,6 +177,24 @@
 	}
 	.contact-email:hover {
 		transform: translateX(5px);
+	}
+	.contact-qr-btn {
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--color-border);
+		background: var(--control-surface);
+		color: var(--color-text-muted);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+	.contact-qr-btn:hover,
+	.contact-qr-btn:focus-visible {
+		background: var(--control-surface-hover);
+		color: var(--color-primary);
 	}
 	.apply__sidebar {
 		order: 1;

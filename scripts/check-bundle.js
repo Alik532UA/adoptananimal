@@ -41,10 +41,11 @@ import { gzipSync } from 'node:zlib';
  * The canon's default is 150 and this project is well inside it; the number here is
  * the project's own, and it is tighter on purpose. § 1.1: "a budget with half again
  * of headroom catches nothing but a catastrophe, and then it is not needed". About
- * ten per cent over the measured 96.3 KB of `apply/form`, so ordinary work has room
- * and a library arriving by accident does not.
+ * ten per cent over the measured 96.3 KB of `apply/form`, plus +2 KB on 2026-11-29
+ * for the 3-mode QR stand system (`standMode` + QR triggers; `QrContactModal` +
+ * `qrcode` are lazy-loaded, and `ServiceBadgeMenu` was moved off the critical path).
  */
-const CODE_KB = 106;
+const CODE_KB = 108;
 
 /**
  * Ceiling in KB gzip for the DATA one page pulls in — the animal registry.

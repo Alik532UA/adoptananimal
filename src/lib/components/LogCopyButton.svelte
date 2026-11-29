@@ -7,7 +7,6 @@
 	import { t } from '$lib/i18n';
 	import { isTypingTarget } from '$lib/services/keyboard';
 	import { Check, Copy } from 'lucide-svelte';
-	import ServiceBadgeMenu from './ServiceBadgeMenu.svelte';
 
 	let copied = $state(false);
 	let fallback = $state('');
@@ -94,13 +93,15 @@
 {#if isVisible && !hidden}
 	<div class="log-fab-wrap">
 		{#if menuOpen}
-			<ServiceBadgeMenu
-				errorCount={logService.errorCount}
-				onclick={handleCopyReport}
-				onview={handleViewErrors}
-				onclear={handleClearLogs}
-				onhide={handleHideBadge}
-			/>
+			{#await import('./ServiceBadgeMenu.svelte') then { default: ServiceBadgeMenu }}
+				<ServiceBadgeMenu
+					errorCount={logService.errorCount}
+					onclick={handleCopyReport}
+					onview={handleViewErrors}
+					onclear={handleClearLogs}
+					onhide={handleHideBadge}
+				/>
+			{/await}
 		{/if}
 
 		<button

@@ -12,6 +12,7 @@
 	import { logService } from '$lib/services/logService.svelte';
 	import { refreshToday } from '$lib/services/clock.svelte';
 	import { scrollbar } from '$lib/services/scrollbar.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { webVitals } from '$lib/controllers/webVitals.svelte';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -297,6 +298,11 @@
 	// controller; this is just the mount point.
 	$effect(() => webVitals.start());
 
+	$effect(() => {
+		if (!browser) return;
+		standMode.applyParam(page.url.searchParams.get('stand'));
+	});
+
 	afterNavigate((nav) => {
 		trackPageView(nav.to?.url.pathname);
 	});
@@ -426,6 +432,12 @@
 <ServiceGestures />
 
 <LogCopyButton />
+
+{#if standMode.modalOpen}
+	{#await import('$lib/components/ui/QrContactModal.svelte') then { default: QrContactModal }}
+		<QrContactModal />
+	{/await}
+{/if}
 
 <style>
 	.app-shell {
