@@ -95,8 +95,9 @@ test('the sticky header hides what scrolls under it', async ({ page }) => {
 });
 
 test.describe('the featured carousel', () => {
-	const order = (page: import('@playwright/test').Page) =>
-		page.evaluate(() =>
+	const order = async (page: import('@playwright/test').Page) => {
+		await page.locator('.featured__carousel--shuffled').waitFor();
+		return page.evaluate(() =>
 			[...document.querySelectorAll('.carousel-content:not([aria-hidden]) .animal-card')].map(
 				(card) => ({
 					slug: card.id.replace('card-', ''),
@@ -105,6 +106,7 @@ test.describe('the featured carousel', () => {
 				})
 			)
 		);
+	};
 
 	test('shows every animal, mixed, with no three of a kind in a row', async ({ page }) => {
 		await page.goto('/');
