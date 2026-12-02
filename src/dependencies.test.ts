@@ -94,11 +94,17 @@ describe('залежності', () => {
 
 		// Усі згадки, а не перша: два кроки на різних мажорах — це саме те
 		// розходження, яке ця перевірка мусить бачити, а `exec` побачив би лише один.
+		// Якщо workflow читає `.nvmrc` через `node-version-file: .nvmrc`, єдине джерело
+		// вже синхронізовано з `.nvmrc`.
 		const workflow = readFileSync(join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
+		const usesNvmrcFile = /node-version-file:\s*["']?\.?\/?\.nvmrc["']?/.test(workflow);
 		const ciMajors = [...workflow.matchAll(/node-version:\s*["']?v?(\d+)/g)].map((m) =>
 			Number(m[1])
 		);
-		expect(ciMajors.length, 'у workflow немає node-version — перевірка мертва').toBeGreaterThan(0);
+		expect(
+			usesNvmrcFile || ciMajors.length > 0,
+			'у workflow немає ні node-version-file: .nvmrc, ні node-version — перевірка мертва'
+		).toBe(true);
 
 		const mismatch = [...new Set(ciMajors.filter((v) => v !== nvmrcMajor))];
 		expect(
