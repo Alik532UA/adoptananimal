@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import ApplyForm from '$lib/components/apply/ApplyForm.svelte';
-	import ApplySidebar from '$lib/components/apply/ApplySidebar.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import ApplyForm from '#lib/components/apply/ApplyForm.svelte';
+	import ApplySidebar from '#lib/components/apply/ApplySidebar.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
 </script>
 
 <!-- A description even though the page is `noindex`. Nothing indexes it, but it is

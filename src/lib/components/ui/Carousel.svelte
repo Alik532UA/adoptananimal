@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
 		children: Snippet;

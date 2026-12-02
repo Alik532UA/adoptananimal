@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { flyToFavorites } from '$lib/utils/flyToFavorites';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { flyToFavorites } from '#lib/utils/flyToFavorites.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	/**
 	 * Keeping an animal, as a glyph beside its name.
@@ -95,9 +95,9 @@
 	}}
 	data-testid="detail-favorite-btn"
 >
-	<span class="detail__fav-label" bind:this={label}
-		>{t(saved ? 'detail.inFavorites' : 'detail.addFavorite')}</span
-	>
+	<span class="detail__fav-label" bind:this={label}>
+		{t(saved ? 'detail.inFavorites' : 'detail.addFavorite')}
+	</span>
 	<Icon name={saved ? 'heart-filled' : 'heart'} size="1.4rem" class={saved ? 'text-danger' : ''} />
 </button>
 

@@ -1,8 +1,8 @@
-import { localeSegment, type Locale } from '$lib/i18n/locales';
-import type { SiblingId } from '$lib/siblings';
-import type { TranslationKey } from '$lib/i18n/translations/en';
-import type { ScrollbarMode } from '$lib/services/scrollbar.svelte';
-import type { IconName } from '$lib/components/ui/icons';
+import { localeSegment, type Locale } from '#lib/i18n/locales.ts';
+import type { SiblingId } from '#lib/siblings.ts';
+import type { TranslationKey } from '#lib/i18n/translations/en.ts';
+import type { ScrollbarMode } from '#lib/services/scrollbar.svelte.ts';
+import type { IconName } from '#lib/components/ui/icons.ts';
 
 /**
  * Absolute origin of the deployed site.

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { localePath } from '$lib/utils/withBase';
-	import { t } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { allAnimals } from '$lib/data/animals';
-	import AnimalCard from '$lib/components/animal/AnimalCard.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { allAnimals } from '#lib/data/animals.ts';
+	import AnimalCard from '#lib/components/animal/AnimalCard.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
 	import { flip } from 'svelte/animate';
 	import { MediaQuery } from 'svelte/reactivity';
 

@@ -44,8 +44,7 @@ export type Coverage = 'manual' | 'testable' | 'covered';
  *                  group: a failure here is a report about the TEST, not the site.
  */
 export type CoverageClaim =
-	| { coverage: 'manual' | 'testable' }
-	| { coverage: 'covered'; test: string };
+	{ coverage: 'manual' | 'testable' } | { coverage: 'covered'; test: string };
 
 export type BetaCheck = {
 	/**

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ALL_BETA_CHECKS, BETA_TABS } from '$lib/data/beta/tabs';
-import type { BetaCheck } from '$lib/data/beta/types';
+import { ALL_BETA_CHECKS, BETA_TABS } from '#lib/data/beta/tabs.ts';
+import type { BetaCheck } from '#lib/data/beta/types.ts';
 
 /**
  * The progress controller — CODE-QUALITY-v8 § 3.1 ("every `.svelte.ts` controller has a
@@ -25,7 +25,7 @@ import type { BetaCheck } from '$lib/data/beta/types';
  * nothing.
  */
 
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 const PREFIX = 'adoptananimal_';
 const KEY = `${PREFIX}beta_marks`;

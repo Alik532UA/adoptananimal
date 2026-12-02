@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, tFormat } from '$lib/i18n';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { GOOGLE_FORM_EMBED_URL, GOOGLE_FORM_URL } from '$lib/config';
+	import { t, tFormat } from '#lib/i18n/index.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { GOOGLE_FORM_EMBED_URL, GOOGLE_FORM_URL } from '#lib/config.ts';
 
 	// A $derived here would read url.searchParams during prerender, where accessing it
 	// throws. The effect exists precisely so this is not computed until a browser has it.
@@ -48,8 +48,10 @@
 				src={GOOGLE_FORM_EMBED_URL}
 				title={t('apply.form.embedTitle')}
 				class="apply__frame"
-				data-testid="apply-google-form-container">{t('apply.form.loading')}</iframe
+				data-testid="apply-google-form-container"
 			>
+				{t('apply.form.loading')}
+			</iframe>
 		</div>
 
 		<!-- A frame can be blocked by an extension or a strict corporate proxy, and a

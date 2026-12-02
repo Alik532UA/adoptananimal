@@ -1,4 +1,4 @@
-﻿# adoptananimal
+# adoptananimal
 
 Сайт прилаштування тварин: картки котів і собак, сторінка заявки, обране.
 Чотири мови — `en` (типова, без префікса), `uk`, `de`, `nl` (під префіксом).
@@ -44,7 +44,7 @@ npm run dev
 
 ## Як усе влаштоване
 
-- **Стек:** SvelteKit 2 + Svelte 5 (виключно руни), TypeScript 6, `adapter-static`.
+- **Стек:** SvelteKit 3 + Svelte 5 (виключно руни), TypeScript 6, `adapter-static` 4, `@lucide/svelte`, Node 24 LTS.
 - **Маршрути:** мовний префікс — опційний параметр `[[lang=lang]]`. Розділи:
   `adopt/cat`, `adopt/dog`, `adopt/{cat,dog}/[slug]`, `apply`, `apply/form`,
   `favorites`. `robots.txt` і `sitemap.xml` — теж маршрути, а не статичні файли.
@@ -71,7 +71,7 @@ npm run dev
 | `https://adoptananimal.in.ua/`               | **Основна.** На неї ведуть `canonical`, `og:url`, `hreflang` і кожен `<loc>` у `sitemap.xml`                                                                                                                                          |
 | `https://alik532ua.github.io/adoptananimal/` | **Запасна.** Поки домен прив’язаний, GitHub відповідає з неї 301 на основну зі збереженням шляху, тож дубля в індексі не виникає (виміряно — [§ 4.40](PROJECT-CONTEXT.md)). Сайт вона віддає лише тоді, коли `CUSTOM_DOMAIN` порожній |
 
-Адресу вирішує рядок `CUSTOM_DOMAIN` у [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): заповнений — база порожня й origin на домені; порожній — обидва виводяться з назви репозиторію. `base` ніде не вписаний константою: `svelte.config.js` читає `process.env.BASE_PATH ?? ''`.
+Адресу вирішує рядок `CUSTOM_DOMAIN` у [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): заповнений — база порожня й origin на домені; порожній — обидва виводяться з назви репозиторію. `base` ніде не вписаний константою: `vite.config.ts` читає `process.env.BASE_PATH ?? ''`.
 
 Саме це зробило переїзд дешевим. У сусідніх проєктах база вписана константою, і через це `as5.odesa.ua` після купівлі домену місяцями показувався системними шрифтами. Що змінюється разом і що при цьому мовчить — [PROJECT-CONTEXT § 4.40](PROJECT-CONTEXT.md) і [CUSTOM-DOMAIN-v8.md](../../sveltekit-canon/selection_criteria/v8/ops/CUSTOM-DOMAIN-v8.md).
 

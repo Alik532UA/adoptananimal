@@ -1,7 +1,19 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import config from '../svelte.config.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadConfig } from '@sveltejs/load-config';
+
+const loaded = await loadConfig('./', { traverse: false });
+if (!loaded || !('config' in loaded)) {
+	throw new Error('Failed to load SvelteKit config from vite.config.ts');
+}
+const config = loaded.config as { version?: { name?: string } };
+const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')) as {
+	version: string;
+};
+const viteConfig = readFileSync(join(process.cwd(), 'vite.config.ts'), 'utf8');
 
 /**
  * Відкрита до деплою вкладка переживає деплой (VERSIONING-v9 § 4.5,
@@ -73,10 +85,14 @@ import config from '../svelte.config.js';
 describe('відкрита вкладка переживає деплой (§ 4.5)', () => {
 	it('штамп версії не прибитий до релізу — він має мінятися з кожною збіркою', () => {
 		expect(
-			config.kit?.version?.name,
+			viteConfig,
 			'задане `name` робить штамп сталим у межах релізу, і тоді updated.check() ' +
 				'каже «та сама версія» на чужих чанках — замість перезавантаження читач ' +
 				'бачить Internal Error'
-		).toBeUndefined();
+		).not.toMatch(/\bversion\s*:\s*\{[^}]*\bname\s*:/);
+		expect(
+			config?.version?.name,
+			'версія збірки не має збігатися зі статичною версією package.json'
+		).not.toBe(pkg.version);
 	});
 });

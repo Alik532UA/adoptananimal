@@ -1,6 +1,6 @@
-import { ALL_BETA_CHECKS, BETA_TABS } from '$lib/data/beta/tabs';
-import type { BetaCheck } from '$lib/data/beta/types';
-import { storage } from '$lib/services/storage';
+import { ALL_BETA_CHECKS, BETA_TABS } from '#lib/data/beta/tabs.ts';
+import type { BetaCheck } from '#lib/data/beta/types.ts';
+import { storage } from '#lib/services/storage.ts';
 
 export type Vote = 'ok' | 'fail' | 'unclear' | 'skip';
 

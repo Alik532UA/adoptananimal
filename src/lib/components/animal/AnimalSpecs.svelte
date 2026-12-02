@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { normaliseGender } from '$lib/data/filters';
-	import { ageDisplay, ageInMonths } from '$lib/data/age';
-	import { t, tPlural } from '$lib/i18n';
-	import { clock } from '$lib/services/clock.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import type { AnimalSummary } from '$lib/data/types';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { normaliseGender } from '#lib/data/filters.ts';
+	import { ageDisplay, ageInMonths } from '#lib/data/age.ts';
+	import { t, tPlural } from '#lib/i18n/index.ts';
+	import { clock } from '#lib/services/clock.svelte.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import type { AnimalSummary } from '#lib/data/types.ts';
 
 	/** The five facts about an animal, as tiles. */
 	let { animal }: { animal: AnimalSummary } = $props();
@@ -25,10 +25,10 @@
 <div class="detail__specs">
 	<div class="detail__spec">
 		<span class="detail__spec-label">{t('detail.gender')}</span>
-		<span class="detail__spec-value"
-			>{#if genderIcon}<Icon name={genderIcon} size="1.1rem" />{/if}
-			{animal.gender[settings.locale]}</span
-		>
+		<span class="detail__spec-value">
+			{#if genderIcon}<Icon name={genderIcon} size="1.1rem" />{/if}
+			{animal.gender[settings.locale]}
+		</span>
 	</div>
 	<div class="detail__spec">
 		<span class="detail__spec-label">{t('detail.breed')}</span>

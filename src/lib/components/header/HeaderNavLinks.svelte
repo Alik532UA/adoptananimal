@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { localePath } from '$lib/utils/withBase';
+	import { localePath } from '#lib/utils/withBase.ts';
 	import { page } from '$app/state';
-	import { t, type TranslationKey } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import type { IconName } from '$lib/components/ui/icons';
+	import { t, type TranslationKey } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import type { IconName } from '#lib/components/ui/icons.ts';
 
 	/**
 	 * Every anchor in the header bar: the wordmark, the destinations, the call to action.

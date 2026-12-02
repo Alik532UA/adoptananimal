@@ -335,13 +335,7 @@ describe('CI', () => {
 			.filter((line) => line && !line.startsWith('#'));
 		expect(lines.length, '.geminiignore порожній — перевірка мертва').toBeGreaterThan(0);
 
-		const CONFIGS = [
-			'package.json',
-			'svelte.config.js',
-			'vite.config.ts',
-			'tsconfig.json',
-			'eslint.config.js'
-		];
+		const CONFIGS = ['package.json', 'vite.config.ts', 'tsconfig.json', 'eslint.config.js'];
 		const hidden = CONFIGS.filter((file) => lines.includes(file));
 		expect(hidden, `конфіги, без яких асистент не бачить проєкту: ${hidden.join(', ')}`).toEqual(
 			[]

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { t } from '$lib/i18n';
-	import { scrollbar, type ScrollbarMode } from '$lib/services/scrollbar.svelte';
-	import { SCROLLBAR_MODES } from '$lib/config';
+	import { browser } from '$app/env';
+	import { t } from '#lib/i18n/index.ts';
+	import { scrollbar, type ScrollbarMode } from '#lib/services/scrollbar.svelte.ts';
+	import { SCROLLBAR_MODES } from '#lib/config.ts';
 
 	/** Width and height are needed so the menu does not run off the screen. */
 	const WIDTH = 230;

@@ -1,14 +1,19 @@
 <script lang="ts">
-	import { withBase, localePath } from '$lib/utils/withBase';
+	import { withBase, localePath } from '#lib/utils/withBase.ts';
 	import { page } from '$app/state';
-	import { base } from '$app/paths';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { t } from '$lib/i18n';
-	import { splitLocale } from '$lib/i18n/locales';
-	import { settings, type Locale, type SiteStyle, type Theme } from '$lib/services/settings.svelte';
+	import { resolve } from '$app/paths';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { splitLocale } from '#lib/i18n/locales.ts';
+	import {
+		settings,
+		type Locale,
+		type SiteStyle,
+		type Theme
+	} from '#lib/services/settings.svelte.ts';
 	import { LOCALE_OPTIONS, STYLE_OPTIONS, THEME_OPTIONS } from './menuOptions';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import DropdownMenu from '$lib/components/ui/DropdownMenu.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import DropdownMenu from '#lib/components/ui/DropdownMenu.svelte';
 
 	/**
 	 * The box a flag occupies, stated on the element as well as in CSS.
@@ -77,9 +82,10 @@
 	 * keeps their place instead of being dropped on the home page.
 	 */
 	function localeHref(locale: Locale): string {
+		const basePath = resolve('').replace(/\/+$/, '');
 		const pathname =
-			base && page.url.pathname.startsWith(base)
-				? page.url.pathname.slice(base.length)
+			basePath && page.url.pathname.startsWith(basePath)
+				? page.url.pathname.slice(basePath.length)
 				: page.url.pathname;
 
 		return localePath(splitLocale(pathname).path, locale);
@@ -144,7 +150,7 @@
 	</DropdownMenu>
 
 	<DropdownMenu
-		label={t('a11y.toggleLanguage')}
+		label={`${settings.locale.toUpperCase()} — ${t('a11y.toggleLanguage')}`}
 		keyshortcuts="L"
 		testId="lang"
 		items={LOCALE_OPTIONS.map((locale) => ({

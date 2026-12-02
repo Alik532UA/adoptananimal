@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { localePath, withBase } from '$lib/utils/withBase';
-	import { t, tFormat } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { animalService } from '$lib/services/animals';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode, qrTriggerLabel } from '$lib/services/standMode.svelte';
-	import type { AnimalSummary } from '$lib/data/types';
+	import { localePath, withBase } from '#lib/utils/withBase.ts';
+	import { t, tFormat } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { animalService } from '#lib/services/animals.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode, qrTriggerLabel } from '#lib/services/standMode.svelte.ts';
+	import type { AnimalSummary } from '#lib/data/types.ts';
 
 	/**
 	 * Every way off an animal's page, in one place under the photograph.
@@ -144,9 +144,9 @@
 		two arrows on "sideways"; a third pointing left would be the same symbol
 		meaning "up a level", which is a different thing.
 	-->
-	<a href={localePath(listPath)} class="btn btn--secondary" data-testid="back-to-{kind}s-link"
-		>{browseAll}</a
-	>
+	<a href={localePath(listPath)} class="btn btn--secondary" data-testid="back-to-{kind}s-link">
+		{browseAll}
+	</a>
 </div>
 
 <style>

@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { animalService } from '$lib/services/animals';
-import { absoluteFromRoot } from '$lib/config';
-import { PREFIXED_LOCALES } from '$lib/i18n/locales';
+import { animalService } from '#lib/services/animals.ts';
+import { absoluteFromRoot } from '#lib/config.ts';
+import { PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 /**

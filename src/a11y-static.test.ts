@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { blankNonMarkup, tagEnd } from '$lib/utils/svelteMarkup';
+import { blankNonMarkup, tagEnd } from '#lib/utils/svelteMarkup.ts';
 
 /**
  * Кнопка-іконка без імені, знайдена статично (ACCESSIBILITY-v9 § 10.6,
@@ -55,7 +55,7 @@ function компоненти(dir = 'src', out: string[] = []): string[] {
 /*
  * `погасити` і `кінецьТега` жили тут, доки не знадобилися вдруге — інваріанту
  * розмірів картинок у `src/images.test.ts`. Тепер обидві в
- * `$lib/utils/svelteMarkup.ts`: розбір Svelte має пастку зі стрілкою `=>`, і
+ * `#lib/utils/svelteMarkup.ts`: розбір Svelte має пастку зі стрілкою `=>`, і
  * знати про неї в двох місцях означає забути в одному.
  */
 

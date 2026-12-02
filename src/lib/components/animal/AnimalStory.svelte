@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import type { AnimalDetail } from '$lib/data/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import type { AnimalDetail } from '#lib/data/types.ts';
 
 	/** The animal's own account of itself — the longest reading on the site. */
 	let { animal }: { animal: AnimalDetail } = $props();

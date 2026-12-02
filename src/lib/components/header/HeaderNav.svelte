@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import HeaderControls from '$lib/components/header/HeaderControls.svelte';
-	import HeaderMenuFooter from '$lib/components/header/HeaderMenuFooter.svelte';
-	import HeaderNavLinks from '$lib/components/header/HeaderNavLinks.svelte';
-	import HeaderTabWave from '$lib/components/header/HeaderTabWave.svelte';
+	import HeaderControls from '#lib/components/header/HeaderControls.svelte';
+	import HeaderMenuFooter from '#lib/components/header/HeaderMenuFooter.svelte';
+	import HeaderNavLinks from '#lib/components/header/HeaderNavLinks.svelte';
+	import HeaderTabWave from '#lib/components/header/HeaderTabWave.svelte';
 
 	/**
 	 * One element in two shapes: a row of tabs across the bar, and the panel the burger

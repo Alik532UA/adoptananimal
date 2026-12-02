@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { storage } from './storage';
 
 export type ContactMode = 'messengers' | 'adaptive' | 'qr';
@@ -75,6 +75,7 @@ class StandModeState {
 	 */
 	handleContactClick(event: MouseEvent): boolean {
 		if (!this.enabled) return false;
+
 		if (
 			event.metaKey ||
 			event.ctrlKey ||
@@ -96,6 +97,7 @@ class StandModeState {
 	 */
 	handleStandOnlyClick(event: MouseEvent): boolean {
 		if (this.mode !== 'qr') return false;
+
 		if (
 			event.metaKey ||
 			event.ctrlKey ||

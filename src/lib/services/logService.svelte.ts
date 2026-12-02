@@ -1,5 +1,5 @@
-import { browser, dev } from '$app/environment';
-import { setStorageReporter, storage } from '$lib/services/storage';
+import { browser, dev } from '$app/env';
+import { setStorageReporter, storage } from '#lib/services/storage.ts';
 
 export type LogCategory = 'app' | 'ui' | 'storage' | 'i18n' | 'network' | 'performance';
 export type LogLevel = 'info' | 'warn' | 'error';

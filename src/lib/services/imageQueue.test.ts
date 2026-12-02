@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { queuedPhoto } from './imageQueue';
-import { photoIsBroken } from '$lib/utils/imageFallback';
+import { photoIsBroken } from '#lib/utils/imageFallback.ts';
 
 /**
  * The two questions the queue answers before it queues anything, and the one rule
@@ -12,7 +12,7 @@ import { photoIsBroken } from '$lib/utils/imageFallback';
  * so. The paths below are the exception: they run before any observer exists, they
  * decide what the visitor sees when a photograph is already settled by the time the
  * component mounts, and they are the paths that took over from the `onerror`
- * attribute the site's CSP blocks (`$lib/utils/imageFallback`).
+ * attribute the site's CSP blocks (`#lib/utils/imageFallback.ts`).
  *
  * The rule they share is easy to get backwards. `img.complete` is true for an
  * element that has no `src` at all, and the queue deliberately takes `src` away from

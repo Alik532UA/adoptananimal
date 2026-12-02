@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_BETA_CHECKS, BETA_TABS, BETA_UNCOVERED_ROUTES } from './tabs';
-import { LOCALES } from '$lib/i18n/locales';
+import { LOCALES } from '#lib/i18n/locales.ts';
 
 /**
  * The checklist is data, and this is what makes that worth anything

@@ -7,7 +7,7 @@ import {
 	type Adoptable,
 	type Kinded
 } from './interleave';
-import { cats, dogs } from '$lib/data/animals';
+import { cats, dogs } from '#lib/data/animals.ts';
 
 /** Deterministic pseudo-random, so a failure can be reproduced from its seed. */
 const seeded = (seed: number) => () => {

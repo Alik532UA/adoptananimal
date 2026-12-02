@@ -18,7 +18,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * проєкті немає, а браузерних API тут потрібно рівно три.
  */
 
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 /** Мінімальний `document`: атрибут кореня, список класів і один мета-тег. */

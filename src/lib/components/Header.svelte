@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { localePath } from '$lib/utils/withBase';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import HeaderNav from '$lib/components/header/HeaderNav.svelte';
-	import { clamp01, SETTLE_DISTANCE } from '$lib/utils/tabWave';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import HeaderNav from '#lib/components/header/HeaderNav.svelte';
+	import { clamp01, SETTLE_DISTANCE } from '#lib/utils/tabWave.ts';
 
 	/**
 	 * The bar itself: what it looks like, how far the page has moved under it, and

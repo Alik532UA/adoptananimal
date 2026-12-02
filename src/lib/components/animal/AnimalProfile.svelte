@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { withBase } from '$lib/utils/withBase';
-	import { t, tFormat } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import AnimalFavoriteButton from '$lib/components/animal/AnimalFavoriteButton.svelte';
-	import AnimalActions from '$lib/components/animal/AnimalActions.svelte';
-	import AnimalSpecs from '$lib/components/animal/AnimalSpecs.svelte';
-	import AnimalStory from '$lib/components/animal/AnimalStory.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { absoluteFromRoot } from '$lib/config';
-	import { photoFallback } from '$lib/utils/imageFallback';
-	import { ageDisplay, ageInEnglish, ageInMonths } from '$lib/data/age';
-	import { clock } from '$lib/services/clock.svelte';
-	import type { AnimalDetail } from '$lib/data/types';
+	import { withBase } from '#lib/utils/withBase.ts';
+	import { t, tFormat } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import AnimalFavoriteButton from '#lib/components/animal/AnimalFavoriteButton.svelte';
+	import AnimalActions from '#lib/components/animal/AnimalActions.svelte';
+	import AnimalSpecs from '#lib/components/animal/AnimalSpecs.svelte';
+	import AnimalStory from '#lib/components/animal/AnimalStory.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { absoluteFromRoot } from '#lib/config.ts';
+	import { photoFallback } from '#lib/utils/imageFallback.ts';
+	import { ageDisplay, ageInEnglish, ageInMonths } from '#lib/data/age.ts';
+	import { clock } from '#lib/services/clock.svelte.ts';
+	import type { AnimalDetail } from '#lib/data/types.ts';
 
 	/**
 	 * One animal's page, for either species.

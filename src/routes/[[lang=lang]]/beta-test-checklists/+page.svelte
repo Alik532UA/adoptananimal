@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { page } from '$app/state';
-	import BetaLevel from '$lib/components/beta/BetaLevel.svelte';
-	import { betaProgress } from '$lib/controllers/betaProgress.svelte';
-	import { BETA_TABS } from '$lib/data/beta/tabs';
-	import type { Coverage } from '$lib/data/beta/types';
-	import { BETA_UI, pick } from '$lib/data/beta/ui';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { copyText } from '$lib/utils/copyText';
-	import { localePath } from '$lib/utils/withBase';
+	import BetaLevel from '#lib/components/beta/BetaLevel.svelte';
+	import { betaProgress } from '#lib/controllers/betaProgress.svelte.ts';
+	import { BETA_TABS } from '#lib/data/beta/tabs.ts';
+	import type { Coverage } from '#lib/data/beta/types.ts';
+	import { BETA_UI, pick } from '#lib/data/beta/ui.ts';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { copyText } from '#lib/utils/copyText.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
 
 	/** Ukrainian for a Ukrainian reader, English for everyone else — see ui.ts. */
 	const siteLocale = $derived(page.data.locale as string);
@@ -140,9 +140,9 @@
 	<div class="container beta__inner">
 		<p class="beta__progress">
 			{pick(BETA_UI.progress, locale)}:
-			<strong data-testid="beta-progress-value"
-				>{betaProgress.markedOnThisVersion} / {betaProgress.total}</strong
-			>
+			<strong data-testid="beta-progress-value">
+				{betaProgress.markedOnThisVersion} / {betaProgress.total}
+			</strong>
 
 			<!--
 				Версія була видима й доти — не було ЛОКАТОРА (§ 8.5.1,
@@ -209,7 +209,7 @@
 			гірше за його відсутність.
 		-->
 		{#if screens.length > 0}
-			<div class="beta__screens" data-sveltekit-preload-data="off">
+			<div class="beta__screens" data-sveltekit-preload-data="false">
 				<span class="beta__screens-label">{pick(BETA_UI.screens, locale)}</span>
 				<div class="beta__screens-list">
 					{#each screens as route (route)}
@@ -276,8 +276,7 @@
 				readonly
 				value={fallback}
 				aria-label={pick(BETA_UI.copy, locale)}
-				data-testid="beta-report-input"
-			></textarea>
+				data-testid="beta-report-input"></textarea>
 		{/if}
 	</div>
 </section>

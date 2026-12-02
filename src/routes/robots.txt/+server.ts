@@ -1,5 +1,5 @@
-import { CRAWL_BLOCKED, SITE_BASE, SITE_ORIGIN } from '$lib/config';
-import { LOCALES, localeSegment } from '$lib/i18n/locales';
+import { CRAWL_BLOCKED, SITE_BASE, SITE_ORIGIN } from '#lib/config.ts';
+import { LOCALES, localeSegment } from '#lib/i18n/locales.ts';
 
 // Prerendered so the sitemap line can carry the real origin and base path,
 // which a file in static/ cannot know.

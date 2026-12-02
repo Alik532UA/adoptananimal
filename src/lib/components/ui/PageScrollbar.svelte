@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 	import { Spring } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { scrollbar } from '$lib/services/scrollbar.svelte';
-	import { HoldScroll } from '$lib/utils/holdScroll.svelte';
+	import { scrollbar } from '#lib/services/scrollbar.svelte.ts';
+	import { HoldScroll } from '#lib/utils/holdScroll.svelte.ts';
 
 	/** Thickness at rest and when the pointer comes near, px. */
 	const REST_WIDTH = 10;
@@ -134,7 +134,8 @@
 	 * It fires on its own too, a frame or two later — and that is exactly the moment
 	 * the thumb would still be the previous page's height.
 	 */
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
 		if (enabled) measure();
 	});
 

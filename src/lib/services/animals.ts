@@ -1,7 +1,7 @@
-import { cats, dogs, getAnimalBySlug as getRawAnimalBySlug } from '$lib/data/animals';
-import type { AnimalSummary, AnimalDetail, FilterState } from '$lib/data/types';
-import { breedTerms, normaliseGender, normaliseSize } from '$lib/data/filters';
-import { settings } from '$lib/services/settings.svelte';
+import { cats, dogs, getAnimalBySlug as getRawAnimalBySlug } from '#lib/data/animals.ts';
+import type { AnimalSummary, AnimalDetail, FilterState } from '#lib/data/types.ts';
+import { breedTerms, normaliseGender, normaliseSize } from '#lib/data/filters.ts';
+import { settings } from '#lib/services/settings.svelte.ts';
 
 /**
  * Service for managing animal data, filtering, and special selections.

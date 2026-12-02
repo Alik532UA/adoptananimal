@@ -1,6 +1,6 @@
-import { toast } from '$lib/controllers/toast.svelte';
-import { copyText } from '$lib/utils/copyText';
-import { t } from '$lib/i18n';
+import { toast } from '#lib/controllers/toast.svelte.ts';
+import { copyText } from '#lib/utils/copyText.ts';
+import { t } from '#lib/i18n/index.ts';
 
 /**
  * The one email handler on the site.

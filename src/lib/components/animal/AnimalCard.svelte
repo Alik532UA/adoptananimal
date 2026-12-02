@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { localePath, withBase } from '$lib/utils/withBase';
-	import type { Animal } from '$lib/data/animals';
-	import { t, tPlural } from '$lib/i18n';
-	import { clock } from '$lib/services/clock.svelte';
-	import { ageDisplay, ageInMonths } from '$lib/data/age';
-	import { settings } from '$lib/services/settings.svelte';
-	import { flyToFavorites } from '$lib/utils/flyToFavorites';
-	import { queuedPhoto } from '$lib/services/imageQueue';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { normaliseGender } from '$lib/data/filters';
+	import { localePath, withBase } from '#lib/utils/withBase.ts';
+	import type { Animal } from '#lib/data/animals.ts';
+	import { t, tPlural } from '#lib/i18n/index.ts';
+	import { clock } from '#lib/services/clock.svelte.ts';
+	import { ageDisplay, ageInMonths } from '#lib/data/age.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { flyToFavorites } from '#lib/utils/flyToFavorites.ts';
+	import { queuedPhoto } from '#lib/services/imageQueue.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { normaliseGender } from '#lib/data/filters.ts';
 
 	interface Props {
 		animal: Animal;
@@ -77,9 +77,10 @@
 			<Icon name={animal.type} size="5rem" />
 		</div>
 		<div class="animal-card__overlay" aria-hidden="true">
-			<span class="animal-card__view"
-				>{t('detail.viewProfile')} <Icon name="arrow-right" size="1.1rem" /></span
-			>
+			<span class="animal-card__view">
+				{t('detail.viewProfile')}
+				<Icon name="arrow-right" size="1.1rem" />
+			</span>
 		</div>
 		<button
 			class="animal-card__fav control-shape"

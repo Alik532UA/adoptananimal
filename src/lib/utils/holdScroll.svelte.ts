@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /** How long the pointer has to rest before the page starts moving. */
 const DELAY_MS = 1000;

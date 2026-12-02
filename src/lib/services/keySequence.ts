@@ -35,7 +35,7 @@
  * visitor is typing" — and the invariant in `keyboard.test.ts` can only claim to
  * cover every window-level handler while there is one definition to cover.
  */
-import { isPlainKey, isTypingTarget } from '$lib/services/keyboard';
+import { isPlainKey, isTypingTarget } from '#lib/services/keyboard.ts';
 
 /** The minimum a stroke needs. A test does not have to build a real `KeyboardEvent`. */
 export interface KeyStroke {

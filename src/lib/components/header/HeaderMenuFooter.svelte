@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import OrgLogos from '$lib/components/OrgLogos.svelte';
-	import { SIDE_PROJECTS } from '$lib/config';
-	import { siblingUrl } from '$lib/siblings';
-	import { settings } from '$lib/services/settings.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import OrgLogos from '#lib/components/OrgLogos.svelte';
+	import { SIDE_PROJECTS } from '#lib/config.ts';
+	import { siblingUrl } from '#lib/siblings.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 
 	/**
 	 * The foot of the site's footer, repeated at the foot of the open mobile menu.

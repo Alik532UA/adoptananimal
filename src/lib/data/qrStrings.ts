@@ -1,5 +1,5 @@
-import type { Locale } from '$lib/i18n/locales';
-import type { ContactMode } from '$lib/services/standMode.svelte';
+import type { Locale } from '#lib/i18n/locales.ts';
+import type { ContactMode } from '#lib/services/standMode.svelte.ts';
 
 export interface QrStrings {
 	title: string;

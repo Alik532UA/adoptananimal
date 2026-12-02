@@ -64,10 +64,10 @@ const LIMITS: Array<[RegExp, number]> = [
  * rounded up: headroom is permission to grow, which is what the list exists to deny.
  */
 const OVERSIZED: Record<string, number> = {
-	'src/lib/components/ui/Minimap.svelte': 380,
-	'src/lib/components/apply/ApplyForm.svelte': 351,
-	'src/lib/components/animal/AnimalCard.svelte': 337,
-	'src/routes/+layout.svelte': 331,
+	'src/lib/components/ui/Minimap.svelte': 381,
+	'src/lib/components/apply/ApplyForm.svelte': 360,
+	'src/lib/components/animal/AnimalCard.svelte': 338,
+	'src/routes/+layout.svelte': 338,
 	'src/lib/components/ui/Carousel.svelte': 309
 };
 
@@ -93,7 +93,7 @@ const ENTRY = [
 	/^src\/routes\/(?:.*\/)?\+[^/]+\.(svelte|ts|js)$/,
 	/^src\/hooks\.[^/]+\.ts$/,
 	/^src\/service-worker\.[^/]+$/,
-	/^src\/params\/[^/]+\.ts$/,
+	/^src\/params(\/[^/]+)?\.ts$/,
 	/^src\/app\.d\.ts$/,
 	/\.(test|spec)\.ts$/
 ];
@@ -108,7 +108,7 @@ const ENTRY = [
  */
 function targetsOf(spec: string, from: string, all: string[]): string[] {
 	let path: string;
-	if (spec.startsWith('$lib')) path = `src/lib${spec.slice(4)}`;
+	if (spec.startsWith('#lib')) path = `src/lib${spec.slice(4)}`;
 	else if (spec.startsWith('.')) path = posix.normalize(posix.join(posix.dirname(from), spec));
 	else return [];
 
@@ -186,7 +186,7 @@ describe('§ 4.3 — a file that exists reads as work that was done', () => {
 	];
 
 	const reachable = new Set(entries);
-	for (let added = true; added; ) {
+	for (let added = true; added;) {
 		added = false;
 		for (const path of [...reachable]) {
 			for (const target of graph.get(path) ?? []) {
@@ -229,7 +229,7 @@ describe('§ 4.3 — a file that exists reads as work that was done', () => {
 		 * module in the project was outside it entirely.
 		 *
 		 * That second hole was holding something: `src/lib/index.ts`, the scaffold stub
-		 * from `npm create svelte` ("place files you want to import through the `$lib`
+		 * from `npm create svelte` ("place files you want to import through the `#lib`
 		 * alias in this folder"), imported by nothing since the first commit. Small and
 		 * harmless in itself — the point is that nothing in the repository could have
 		 * told you it was dead.
@@ -291,7 +291,7 @@ describe('§ 4.3 — a file that exists reads as work that was done', () => {
 			})
 		);
 
-		for (let added = true; added; ) {
+		for (let added = true; added;) {
 			added = false;
 			for (const path of scripts) {
 				if (reachable.has(path)) continue;

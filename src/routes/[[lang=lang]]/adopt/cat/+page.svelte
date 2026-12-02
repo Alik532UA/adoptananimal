@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { withBase } from '$lib/utils/withBase';
-	import { absoluteLocale } from '$lib/config';
-	import { settings } from '$lib/services/settings.svelte';
+	import { withBase } from '#lib/utils/withBase.ts';
+	import { absoluteLocale } from '#lib/config.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import { page } from '$app/state';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
-	import { animalService } from '$lib/services/animals';
-	import AnimalCard from '$lib/components/animal/AnimalCard.svelte';
-	import FilterBar from '$lib/components/FilterBar.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { t, tFormat } from '$lib/i18n';
-	import type { FilterState } from '$lib/data/types';
+	import { animalService } from '#lib/services/animals.ts';
+	import AnimalCard from '#lib/components/animal/AnimalCard.svelte';
+	import FilterBar from '#lib/components/FilterBar.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { t, tFormat } from '#lib/i18n/index.ts';
+	import type { FilterState } from '#lib/data/types.ts';
 
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 
@@ -78,21 +78,18 @@
 	});
 
 	function handleFilterChange(filters: FilterState) {
-		const params = new SvelteURLSearchParams(page.url.searchParams);
+		const params = new SvelteURLSearchParams(page.url.search);
 
 		if (filters.gender) params.set('gender', filters.gender);
 		else params.delete('gender');
-
 		if (filters.status) params.set('status', filters.status);
 		else params.delete('status');
-
 		if (filters.search) params.set('search', filters.search);
 		else params.delete('search');
 
 		goto(withBase(`?${params.toString()}`), {
-			replaceState: true,
-			keepFocus: true,
-			noScroll: true
+			replace: true,
+			reset: false
 		});
 	}
 </script>

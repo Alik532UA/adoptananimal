@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { tabShape } from '$lib/utils/tabWave';
+	import { tabShape } from '#lib/utils/tabWave.ts';
 
 	/**
 	 * The coloured shape that sits behind whichever nav item is current.
@@ -171,11 +171,11 @@
 							Native SVG tooltip: no JS, and it survives the shape animating. On the
 							group, so either circle triggers it.
 						-->
-						<title
-							>{point.n} · {point.name} · x {point.x.toFixed(1)} y {point.y.toFixed(1)} · progress {scrollProgress.toFixed(
+						<title>
+							{point.n} · {point.name} · x {point.x.toFixed(1)} y {point.y.toFixed(1)} · progress {scrollProgress.toFixed(
 								2
-							)}</title
-						>
+							)}
+						</title>
 						<circle class="wave-debug__dot" cx={point.x} cy={point.y} r="3.5" />
 						<!--
 							The part the pointer actually meets. Wider than the dot because 3.5px is

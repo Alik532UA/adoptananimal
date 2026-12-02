@@ -1,4 +1,4 @@
-import { langEntries } from '$lib/i18n/entries';
+import { langEntries } from '#lib/i18n/entries.ts';
 import type { EntryGenerator } from './$types';
 
 // Prerendered like every other page: with a static host an unprerendered route

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
-	import { toast, type ToastMessage } from '$lib/controllers/toast.svelte';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { toast, type ToastMessage } from '#lib/controllers/toast.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	// Presentational only: it renders toast.messages and calls back into the
 	// controller. All timing lives there.

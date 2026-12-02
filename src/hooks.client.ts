@@ -1,5 +1,6 @@
-import type { HandleClientError } from '@sveltejs/kit';
-import { logService } from '$lib/services/logService.svelte';
+import { isHttpError } from '@sveltejs/kit';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Неперехоплені помилки клієнта (ERROR-HANDLING-v8 § 2.4).
@@ -20,7 +21,9 @@ import { logService } from '$lib/services/logService.svelte';
  * імітувати трекінг, а не мати його. Збір звітів робить `logService` і кнопка
  * копіювання на службовому таблі.
  */
-export const handleError: HandleClientError = ({ error, event, status }) => {
+export const handleError: HandleClientError = ({ kind, error, event }) => {
+	const status = isHttpError(error) ? error.status : (error as { status?: number } | null)?.status;
+	if (kind === 'framework' && status === 404) return;
 	if (status === 404) return;
 
 	const normalized = error instanceof Error ? error : new Error(String(error));

@@ -1,5 +1,5 @@
 import type { Attachment } from 'svelte/attachments';
-import { photoIsBroken } from '$lib/utils/imageFallback';
+import { photoIsBroken } from '#lib/utils/imageFallback.ts';
 
 /**
  * How many photos may be downloading at once.
@@ -81,7 +81,7 @@ function claimSlot(start: () => void): () => void {
  * `on.failed` runs when there is no picture to show, and it is reported from here rather
  * than from an `onerror` prop in the markup: that prop puts a real `onerror` attribute
  * into the prerendered HTML, which this project's CSP blocks. The whole measurement is in
- * `$lib/utils/imageFallback`.
+ * `#lib/utils/imageFallback.ts`.
  *
  * `source` is passed in rather than read off the element, because by the time anything
  * else looks the attribute has been taken away.

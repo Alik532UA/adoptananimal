@@ -34,7 +34,7 @@ const PREFIX = 'adoptananimal_';
  * зафіксував би його назавжди.
  */
 let browserValue = true;
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	get browser() {
 		return browserValue;
 	},

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { blankNonMarkup, openingTags } from '$lib/utils/svelteMarkup';
+import { blankNonMarkup, openingTags } from '#lib/utils/svelteMarkup.ts';
 
 /**
  * Кожна картинка називає свій розмір (PERFORMANCE-v9 § 2, § 10.2).
@@ -37,7 +37,7 @@ import { blankNonMarkup, openingTags } from '$lib/utils/svelteMarkup';
  * `height`, які там є. Перша редакція цього файлу назвала два прапори
  * порушенням, і це той самий клас, що й `PIT-*`: гейт, який червоніє на
  * правильному коді, знімають першим, а разом із ним і те, що він ловив.
- * Розбір із урахуванням `{…}` живе в `$lib/utils/svelteMarkup.ts`.
+ * Розбір із урахуванням `{…}` живе в `#lib/utils/svelteMarkup.ts`.
  *
  * ## Друга половина § 10.2 тут навмисно не повторюється
  *

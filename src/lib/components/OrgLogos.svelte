@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { withBase } from '$lib/utils/withBase';
-	import { t } from '$lib/i18n';
-	import { handleEmailClick } from '$lib/utils/emailAction';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { ORGANIZATIONS, SOCIAL_NAMES } from '$lib/data/organizations';
+	import { withBase } from '#lib/utils/withBase.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { handleEmailClick } from '#lib/utils/emailAction.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { ORGANIZATIONS, SOCIAL_NAMES } from '#lib/data/organizations.ts';
 
 	/**
 	 * The two organisations, each hiding its accounts behind its logo.

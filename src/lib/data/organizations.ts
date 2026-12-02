@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '$lib/config';
+import { CONTACT_EMAIL } from '#lib/config.ts';
 
 /**
  * The two organisations behind the shelter, and how to reach them.

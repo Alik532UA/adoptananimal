@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { ADOPTION_EMAIL } from '$lib/config';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode, qrTriggerLabel } from '$lib/services/standMode.svelte';
-	import { handleEmailClick } from '$lib/utils/emailAction';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { ADOPTION_EMAIL } from '#lib/config.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode, qrTriggerLabel } from '#lib/services/standMode.svelte.ts';
+	import { handleEmailClick } from '#lib/utils/emailAction.ts';
 
 	const qrLabel = $derived(qrTriggerLabel(settings.locale));
 </script>
@@ -116,7 +116,7 @@
 		gap: var(--space-sm);
 		margin-bottom: var(--space-lg);
 		font-family: var(--font-accent);
-		color: var(--color-primary);
+		color: var(--color-primary-on-surface);
 		font-size: 1.25rem;
 	}
 	.apply__steps {
@@ -172,7 +172,7 @@
 	.contact-email {
 		display: block;
 		font-size: 1.1rem;
-		color: var(--color-primary);
+		color: var(--color-primary-on-surface);
 		transition: transform var(--transition-fast);
 	}
 	.contact-email:hover {
@@ -194,7 +194,7 @@
 	.contact-qr-btn:hover,
 	.contact-qr-btn:focus-visible {
 		background: var(--control-surface-hover);
-		color: var(--color-primary);
+		color: var(--color-primary-on-surface);
 	}
 	.apply__sidebar {
 		order: 1;

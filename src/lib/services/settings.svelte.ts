@@ -1,8 +1,8 @@
-import { browser } from '$app/environment';
-import { storage } from '$lib/services/storage';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
-import { DEFAULT_LOCALE, isLocale, type Locale } from '$lib/i18n/locales';
+import { DEFAULT_LOCALE, isLocale, type Locale } from '#lib/i18n/locales.ts';
 
 export type Theme = 'dark' | 'light-green' | 'orange-purple' | 'winter';
 export type SiteStyle = 'modern' | 'minimal' | 'playful';
@@ -171,7 +171,7 @@ class Settings {
 	 * Dark Theme рівно на час показу.
 	 */
 	previewTheme(theme: Theme | null) {
-		if (!browser) return;
+		if (!browser || this.previewedTheme === theme) return;
 		this.previewedTheme = theme;
 		this.#startThemeShift();
 		const shown = theme ?? this.theme;

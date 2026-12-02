@@ -6,7 +6,7 @@
  * - https://*.google-analytics.com
  * - https://*.analytics.google.com
  */
-import { browser, dev } from '$app/environment';
+import { browser, dev } from '$app/env';
 
 export const GA_ID_PLACEHOLDER = 'G-XXXXXXXXXX';
 

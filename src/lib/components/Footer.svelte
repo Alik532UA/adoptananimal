@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import OrgLogos from '$lib/components/OrgLogos.svelte';
-	import { t } from '$lib/i18n';
-	import { SIDE_PROJECTS } from '$lib/config';
-	import { siblingUrl } from '$lib/siblings';
-	import { settings } from '$lib/services/settings.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import OrgLogos from '#lib/components/OrgLogos.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { SIDE_PROJECTS } from '#lib/config.ts';
+	import { siblingUrl } from '#lib/siblings.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 
 	/** How long the two names stay up after the footer comes into view. */
 	const NAMING_MS = 3000;

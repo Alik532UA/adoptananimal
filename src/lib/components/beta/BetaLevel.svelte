@@ -1,7 +1,7 @@
 <script lang="ts">
-	import BetaCheckRow from '$lib/components/beta/BetaCheckRow.svelte';
-	import type { BetaCheck, Coverage } from '$lib/data/beta/types';
-	import { BETA_UI, pick } from '$lib/data/beta/ui';
+	import BetaCheckRow from '#lib/components/beta/BetaCheckRow.svelte';
+	import type { BetaCheck, Coverage } from '#lib/data/beta/types.ts';
+	import { BETA_UI, pick } from '#lib/data/beta/ui.ts';
 
 	interface Props {
 		coverage: Coverage;

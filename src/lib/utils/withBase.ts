@@ -1,6 +1,6 @@
-import { base } from '$app/paths';
-import { localeSegment, type Locale } from '$lib/i18n/locales';
-import { settings } from '$lib/services/settings.svelte';
+import { resolve } from '$app/paths';
+import { localeSegment, type Locale } from '#lib/i18n/locales.ts';
+import { settings } from '#lib/services/settings.svelte.ts';
 
 /**
  * Prefixes a file in `static/` with the app's base path.
@@ -10,19 +10,20 @@ import { settings } from '$lib/services/settings.svelte';
  * they are already reading.
  *
  * The result is root-absolute — `/adoptananimal/images/x.webp` — and identical on
- * every page, because `paths.relative` is `false` (see svelte.config.js). It used to
+ * every page, because `paths.relative` is `false` (see vite.config.ts). It used to
  * be relative, and that was a defect rather than a detail: this helper reads nothing
  * reactive, so Svelte writes its attributes once and never again, while the header
  * and footer that hold them survive every navigation. A prefix computed for the
  * address the document arrived at then went stale the moment the address changed.
  *
  * Still not something to concatenate into an absolute URL: that needs the origin as
- * well, and `absoluteFromRoot()` in `$lib/config` exists for it.
+ * well, and `absoluteFromRoot()` in `#lib/config.ts` exists for it.
  */
 export const withBase = (path: string): string => {
 	if (path.startsWith('http') || path.startsWith('mailto:') || path.startsWith('#')) return path;
 	if (path.startsWith('?')) return path;
-	return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+	const basePath = resolve('').replace(/\/+$/, '');
+	return `${basePath}${path.startsWith('/') ? path : `/${path}`}`;
 };
 
 /**
@@ -39,5 +40,6 @@ export const localePath = (path: string, locale: Locale = settings.locale): stri
 	const localised = `${localeSegment(locale)}${clean}`;
 
 	// `/uk/` would 404 on a static host that generated `/uk.html`; `/uk` is the page.
-	return `${base}${localised === '/' ? '/' : localised.replace(/\/$/, '')}`;
+	const basePath = resolve('').replace(/\/+$/, '');
+	return `${basePath}${localised === '/' ? '/' : localised.replace(/\/$/, '')}`;
 };

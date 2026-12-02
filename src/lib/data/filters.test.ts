@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { breedTerms, normaliseGender, normaliseSize } from './filters';
-import { animalService } from '$lib/services/animals';
+import { animalService } from '#lib/services/animals.ts';
 import { cats, dogs } from './animals';
 
 const all = [...cats, ...dogs];

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { localePath } from '$lib/utils/withBase';
+	import { localePath } from '#lib/utils/withBase.ts';
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	const status = $derived(page.status);
 	const message = $derived(page.error?.message || t('error.generic'));

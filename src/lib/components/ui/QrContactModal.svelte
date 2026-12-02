@@ -2,15 +2,15 @@
 	import { onDestroy, onMount } from 'svelte';
 	import QRCode from 'qrcode';
 	import { page } from '$app/state';
-	import { ADOPTION_EMAIL } from '$lib/config';
-	import { getQrStrings } from '$lib/data/qrStrings';
-	import { tFormat } from '$lib/i18n';
-	import { buildQrTargetUrl } from '$lib/services/qrUrl';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { handleEmailClick } from '$lib/utils/emailAction';
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import { localePath } from '$lib/utils/withBase';
+	import { ADOPTION_EMAIL } from '#lib/config.ts';
+	import { getQrStrings } from '#lib/data/qrStrings.ts';
+	import { tFormat } from '#lib/i18n/index.ts';
+	import { buildQrTargetUrl } from '#lib/services/qrUrl.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { handleEmailClick } from '#lib/utils/emailAction.ts';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
 	import Icon from './Icon.svelte';
 	import StandModeSegmented from './StandModeSegmented.svelte';
 

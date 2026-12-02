@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { adoptionSchema, type AdoptionForm } from '$lib/data/schemas';
-	import { ADOPTION_EMAIL } from '$lib/config';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { adoptionSchema, type AdoptionForm } from '#lib/data/schemas.ts';
+	import { ADOPTION_EMAIL } from '#lib/config.ts';
 
 	let formData = $state<AdoptionForm>({
 		name: '',
@@ -107,8 +107,10 @@ ${formData.message}
 							class="error-text"
 							id="animal-error"
 							role="alert"
-							data-testid="form-animal-error">{errors.animal}</span
-						>{/if}
+							data-testid="form-animal-error"
+						>
+							{errors.animal}
+						</span>{/if}
 				</div>
 
 				<div class="form-group">
@@ -134,8 +136,10 @@ ${formData.message}
 							class="error-text"
 							id="name-error"
 							role="alert"
-							data-testid="form-name-error">{errors.name}</span
-						>{/if}
+							data-testid="form-name-error"
+						>
+							{errors.name}
+						</span>{/if}
 				</div>
 
 				<div class="form-group">
@@ -161,8 +165,10 @@ ${formData.message}
 							class="error-text"
 							id="email-error"
 							role="alert"
-							data-testid="form-email-error">{errors.email}</span
-						>{/if}
+							data-testid="form-email-error"
+						>
+							{errors.email}
+						</span>{/if}
 				</div>
 
 				<div class="form-group form-group--full">
@@ -188,8 +194,10 @@ ${formData.message}
 							class="error-text"
 							id="phone-error"
 							role="alert"
-							data-testid="form-phone-error">{errors.phone}</span
-						>{/if}
+							data-testid="form-phone-error"
+						>
+							{errors.phone}
+						</span>{/if}
 				</div>
 
 				<div class="form-group form-group--full">
@@ -206,16 +214,17 @@ ${formData.message}
 							bind:value={formData.message}
 							class:input--error={errors.message}
 							placeholder={t('apply.form.message.placeholder')}
-							data-testid="form-message-textarea"
-						></textarea>
+							data-testid="form-message-textarea"></textarea>
 						<div class="input-focus-bg"></div>
 					</div>
 					{#if errors.message}<span
 							class="error-text"
 							id="message-error"
 							role="alert"
-							data-testid="form-message-error">{errors.message}</span
-						>{/if}
+							data-testid="form-message-error"
+						>
+							{errors.message}
+						</span>{/if}
 				</div>
 			</div>
 

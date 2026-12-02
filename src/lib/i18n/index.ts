@@ -2,7 +2,7 @@ import { en, type TranslationKey } from './translations/en';
 import { uk } from './translations/uk';
 import { de } from './translations/de';
 import { nl } from './translations/nl';
-import { settings } from '$lib/services/settings.svelte';
+import { settings } from '#lib/services/settings.svelte.ts';
 
 type Translations = Record<TranslationKey, string>;
 

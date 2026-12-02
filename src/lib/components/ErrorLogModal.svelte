@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import { logService, type LogLevel } from '$lib/services/logService.svelte';
-	import { copyText } from '$lib/utils/copyText';
-	import { t } from '$lib/i18n';
-	import { Bug, Check, Copy, Trash2, X } from 'lucide-svelte';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import { logService, type LogLevel } from '#lib/services/logService.svelte.ts';
+	import { copyText } from '#lib/utils/copyText.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Bug, Check, Copy, Trash2, X } from '@lucide/svelte';
 	import { onDestroy } from 'svelte';
 	import ErrorLogItem from './ErrorLogItem.svelte';
 
@@ -110,9 +110,9 @@
 						onclick={handleCopy}
 						data-testid="error-log-modal-copy-btn"
 					>
-						{#if copied}<Check size={14} /><span>Скопійовано</span>{:else}<Copy size={14} /><span
-								>Копіювати звіт</span
-							>{/if}
+						{#if copied}<Check size={14} /><span>Скопійовано</span>{:else}<Copy size={14} /><span>
+								Копіювати звіт
+							</span>{/if}
 					</button>
 					<button
 						type="button"

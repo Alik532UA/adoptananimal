@@ -116,7 +116,7 @@ describe('обробка помилок — сітки', () => {
 
 describe('доменні класи помилок (§ 1, § 4.1)', () => {
 	it('експортує базовий клас AppError та підкласи', async () => {
-		const errors = await import('$lib/errors');
+		const errors = await import('#lib/errors/index.ts');
 		expect(errors.AppError).toBeDefined();
 		expect(errors.ValidationError).toBeDefined();
 		expect(errors.NotFoundError).toBeDefined();
@@ -130,7 +130,7 @@ describe('доменні класи помилок (§ 1, § 4.1)', () => {
 
 	it('маппер errorToMessageKey повертає власні ключі для кожного класу', async () => {
 		const { errorToMessageKey, ValidationError, NotFoundError, NetworkError, AuthError } =
-			await import('$lib/errors');
+			await import('#lib/errors/index.ts');
 
 		const keys = new Set<string>();
 		const samples = [

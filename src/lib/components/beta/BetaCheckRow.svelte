@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { betaProgress, type Vote } from '$lib/controllers/betaProgress.svelte';
-	import type { BetaCheck } from '$lib/data/beta/types';
-	import { BETA_UI, pick } from '$lib/data/beta/ui';
+	import { betaProgress, type Vote } from '#lib/controllers/betaProgress.svelte.ts';
+	import type { BetaCheck } from '#lib/data/beta/types.ts';
+	import { BETA_UI, pick } from '#lib/data/beta/ui.ts';
 
 	interface Props {
 		check: BetaCheck;

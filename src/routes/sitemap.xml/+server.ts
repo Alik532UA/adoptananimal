@@ -1,6 +1,6 @@
-import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '$lib/config';
-import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from '$lib/i18n/locales';
-import { animalService } from '$lib/services/animals';
+import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '#lib/config.ts';
+import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from '#lib/i18n/locales.ts';
+import { animalService } from '#lib/services/animals.ts';
 
 // Written at build time like every other page, so the file exists on a static host.
 export const prerender = true;

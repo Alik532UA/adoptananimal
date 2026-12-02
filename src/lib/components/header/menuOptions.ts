@@ -1,5 +1,5 @@
-import type { TranslationKey } from '$lib/i18n';
-import type { Locale, SiteStyle, Theme } from '$lib/services/settings.svelte';
+import type { TranslationKey } from '#lib/i18n/index.ts';
+import type { Locale, SiteStyle, Theme } from '#lib/services/settings.svelte.ts';
 
 /**
  * What the three header menus offer — separated from how the header behaves.
@@ -10,7 +10,7 @@ import type { Locale, SiteStyle, Theme } from '$lib/services/settings.svelte';
  * is that only one of the three menus may be open, and stops also being the place where
  * the fourth theme is added.
  *
- * Colocated rather than in `$lib/data/`: nothing outside the header renders them, and a
+ * Colocated rather than in `#lib/data/`: nothing outside the header renders them, and a
  * shared home would invite a second consumer with different needs.
  */
 

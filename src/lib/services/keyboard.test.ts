@@ -94,7 +94,7 @@ describe('§ 2.2 — a key handler on the window must not fire while someone typ
 		// that true: the module has to take both guards from the one implementation.
 		const sequence = read('src/lib/services/keySequence.ts');
 		expect(sequence, 'keySequence no longer imports the shared guards').toMatch(
-			/import\s*\{[^}]*isTypingTarget[^}]*\}\s*from\s*['"]\$lib\/services\/keyboard['"]/
+			/import\s*\{[^}]*isTypingTarget[^}]*\}\s*from\s*['"](?:\$lib|#lib)\/services\/keyboard(?:\.ts)?['"]/
 		);
 		expect(sequence, 'the guard is imported but never called').toContain('isTypingTarget(');
 	});

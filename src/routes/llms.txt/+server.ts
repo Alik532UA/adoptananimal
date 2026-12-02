@@ -1,6 +1,6 @@
-import { absoluteLocale, absoluteFromRoot, INDEXED_PATHS, isHiddenRoute } from '$lib/config';
-import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from '$lib/i18n/locales';
-import { animalService } from '$lib/services/animals';
+import { absoluteLocale, absoluteFromRoot, INDEXED_PATHS, isHiddenRoute } from '#lib/config.ts';
+import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
+import { animalService } from '#lib/services/animals.ts';
 
 /**
  * `llms.txt` (SEO-v8 § 7.1) — the machine-readable map an LLM agent reads instead

@@ -4,14 +4,7 @@
 
 	interface Props {
 		variant?:
-			| 'primary'
-			| 'secondary'
-			| 'hero'
-			| 'accent'
-			| 'danger'
-			| 'ghost'
-			| 'white'
-			| 'outline-white';
+			'primary' | 'secondary' | 'hero' | 'accent' | 'danger' | 'ghost' | 'white' | 'outline-white';
 		size?: 'sm' | 'md' | 'lg';
 		href?: string;
 		children: Snippet;

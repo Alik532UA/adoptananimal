@@ -226,7 +226,7 @@
 						hreflang={item.hreflang}
 						onclick={() => onselect(item.id)}
 						role="menuitem"
-						data-sveltekit-noscroll
+						data-sveltekit-reset="false"
 						data-testid="{testId}-option-{item.id}-link"
 					>
 						{@render itemVisual?.(item)}

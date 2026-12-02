@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { localePath, withBase } from '$lib/utils/withBase';
-	import AnimalCard from '$lib/components/animal/AnimalCard.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Carousel from '$lib/components/ui/Carousel.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { absoluteLocale } from '$lib/config';
-	import { HTML_LANG } from '$lib/i18n/locales';
-	import { t, tFormat, type TranslationKey } from '$lib/i18n';
-	import { settings, type Locale } from '$lib/services/settings.svelte';
-	import { interleaveByType, limitAdopted } from '$lib/utils/interleave';
+	import { localePath, withBase } from '#lib/utils/withBase.ts';
+	import AnimalCard from '#lib/components/animal/AnimalCard.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Carousel from '#lib/components/ui/Carousel.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { absoluteLocale } from '#lib/config.ts';
+	import { HTML_LANG } from '#lib/i18n/locales.ts';
+	import { t, tFormat, type TranslationKey } from '#lib/i18n/index.ts';
+	import { settings, type Locale } from '#lib/services/settings.svelte.ts';
+	import { interleaveByType, limitAdopted } from '#lib/utils/interleave.ts';
 
 	let { data } = $props();
 
@@ -132,16 +132,20 @@
 				size="lg"
 				class="featured__browse"
 				data-testid="featured-see-all-cats-link"
-				>{t('featured.browseCats')} <Icon name="cat" size="1.2rem" /></Button
 			>
+				{t('featured.browseCats')}
+				<Icon name="cat" size="1.2rem" />
+			</Button>
 			<Button
 				href={localePath('/adopt/dog')}
 				variant="hero"
 				size="lg"
 				class="featured__browse featured__browse--icon-first"
 				data-testid="featured-see-all-dogs-link"
-				><Icon name="dog" size="1.2rem" /> {t('featured.browseDogs')}</Button
 			>
+				<Icon name="dog" size="1.2rem" />
+				{t('featured.browseDogs')}
+			</Button>
 		</div>
 	</div>
 </section>
@@ -196,7 +200,7 @@
 							hreflang={country.locale}
 							aria-label={tFormat('a11y.switchLanguage', { language: country.language })}
 							onclick={() => settings.setLocale(country.locale)}
-							data-sveltekit-noscroll
+							data-sveltekit-reset="false"
 							data-testid="about-flag-{country.flag}-link"
 						>
 							<img
@@ -224,9 +228,9 @@
 				<p class="about__countries-main">{t('about.countries.text')}</p>
 				<p class="about__note-text">{t('about.countries.expanding')}</p>
 				<div class="about__thanks-wrapper">
-					<span class="about__thanks-heart"
-						><Icon name="heart-filled" size="1rem" class="text-danger" /></span
-					>
+					<span class="about__thanks-heart">
+						<Icon name="heart-filled" size="1rem" class="text-danger" />
+					</span>
 					<p class="about__thanks"><strong>{t('about.thanks')}</strong></p>
 				</div>
 			</div>

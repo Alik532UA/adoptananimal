@@ -27,11 +27,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * додав цей файл.
  */
 
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 
 const logInfo = vi.fn();
 const logWarn = vi.fn();
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: {
 		info: (...args: unknown[]) => logInfo(...args),
 		warn: (...args: unknown[]) => logWarn(...args)

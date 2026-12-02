@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * ANALYTICS-v9 § 5.1 — гарди лічильника (AN-GUARD-TEST-TRAFFIC).
  */
 function stubEnvironment(env: { browser: boolean; dev: boolean }) {
-	vi.doMock('$app/environment', () => ({ ...env, building: false, version: 'test' }));
+	vi.doMock('$app/env', () => ({ ...env, building: false, version: 'test' }));
 }
 
 describe('аналітика: гарди (ANALYTICS-v9 § 5.1)', () => {
@@ -26,7 +26,7 @@ describe('аналітика: гарди (ANALYTICS-v9 § 5.1)', () => {
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { logService } from '$lib/services/logService.svelte';
-	import { copyText } from '$lib/utils/copyText';
-	import { t } from '$lib/i18n';
-	import { isTypingTarget } from '$lib/services/keyboard';
-	import { Check, Copy } from 'lucide-svelte';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { copyText } from '#lib/utils/copyText.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { isTypingTarget } from '#lib/services/keyboard.ts';
+	import { Check, Copy } from '@lucide/svelte';
 
 	let copied = $state(false);
 	let fallback = $state('');
@@ -86,8 +86,7 @@
 		readonly
 		value={fallback}
 		aria-label={t('a11y.copyDebugReport')}
-		data-testid="debug-log-fallback-input"
-	></textarea>
+		data-testid="debug-log-fallback-input"></textarea>
 {/if}
 
 {#if isVisible && !hidden}
@@ -121,9 +120,9 @@
 				{#if copied}
 					<Check size={14} class="log-fab__hint" />
 				{:else if logService.errorCount > 0}
-					<span class="log-fab__count"
-						>{logService.errorCount > 99 ? '99+' : logService.errorCount}</span
-					>
+					<span class="log-fab__count">
+						{logService.errorCount > 99 ? '99+' : logService.errorCount}
+					</span>
 				{:else}
 					<Copy size={12} class="log-fab__hint" />
 				{/if}

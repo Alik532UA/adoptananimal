@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { FilterState } from '$lib/data/types';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import type { FilterState } from '#lib/data/types.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	interface Props {
 		gender: string;

@@ -31,7 +31,7 @@
 		Gamepad2,
 		Plus,
 		X
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import type { IconName } from './icons';
 
 	interface Props {

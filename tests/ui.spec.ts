@@ -1040,7 +1040,7 @@ test.describe('the footer aside links', () => {
 test.describe('close buttons', () => {
 	test('turn a quarter under the pointer', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await page.goto('/');
+		await page.goto('/?stand=messengers');
 		await page.getByTestId('footer-org-notpfote-link').scrollIntoViewIfNeeded();
 		await page.getByTestId('footer-org-notpfote-link').click();
 		await page.getByTestId('footer-org-notpfote-mail-link').click();
@@ -1096,7 +1096,7 @@ test.describe('the email toast', () => {
 
 	test('looks the same whichever address it carries', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await page.goto('/');
+		await page.goto('/?stand=messengers');
 
 		const short = await copyEmail(page, 'notpfote'); // info@notpfote.de
 		await page.getByTestId('toast-close-btn').click();

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 	import { Spring } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { t } from '$lib/i18n';
-	import { scrollbar } from '$lib/services/scrollbar.svelte';
-	import { HoldScroll } from '$lib/utils/holdScroll.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { scrollbar } from '#lib/services/scrollbar.svelte.ts';
+	import { HoldScroll } from '#lib/utils/holdScroll.svelte.ts';
 
 	/** Width of the schematic strip. Deliberately NOT proportional: stripes do not need
 	 *  the width, and 180px holding six grey dashes eats the screen for nothing. */
@@ -118,6 +118,7 @@
 			? Math.max(viewportHeight * scale, MIN_MARKER)
 			: Math.max((viewportHeight / pageHeight) * mapHeight, MIN_MARKER)
 	);
+
 	const pxPerScroll = $derived(
 		Math.max(mapHeight - markerHeight, 0) / Math.max(pageHeight - viewportHeight, 1)
 	);
@@ -245,7 +246,9 @@
 	 * two pages of similar height the element is never unmounted, so none of the checks
 	 * below fire and the minimap keeps showing the PREVIOUS page.
 	 */
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		clonedAtHeight = 0;
 		clonedHost = null;
 		clonedVersion = -1;

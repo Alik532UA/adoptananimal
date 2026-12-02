@@ -1,5 +1,5 @@
-import { base } from '$app/paths';
-import { PREFIX, storage } from '$lib/services/storage';
+import { resolve } from '$app/paths';
+import { PREFIX, storage } from '#lib/services/storage.ts';
 
 /**
  * Emergency reset: wipe THIS project's local data and reload.
@@ -124,7 +124,9 @@ async function unregisterOwnWorkers(): Promise<void> {
 	if (!('serviceWorker' in navigator)) return;
 	try {
 		const registrations = await navigator.serviceWorker.getRegistrations();
-		const scopePrefix = new URL(`${base || ''}/`, window.location.origin).href;
+		const basePath = resolve('').replace(/\/+$/, '');
+		const scopePrefix = new URL(`${basePath}/`, window.location.origin).href;
+
 		await Promise.all(
 			registrations
 				.filter((registration) => registration.scope.startsWith(scopePrefix))
@@ -143,7 +145,7 @@ async function unregisterOwnWorkers(): Promise<void> {
  * production, empty in dev.
  */
 function clearOwnCookies(): void {
-	const path = base || '/';
+	const path = `${resolve('').replace(/\/+$/, '')}/`;
 	for (const raw of document.cookie.split(';')) {
 		const name = raw.split('=')[0]?.trim();
 		if (!name) continue;

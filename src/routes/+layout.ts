@@ -1,5 +1,5 @@
-import { base } from '$app/paths';
-import { splitLocale } from '$lib/i18n/locales';
+import { resolve } from '$app/paths';
+import { splitLocale } from '#lib/i18n/locales.ts';
 import type { LayoutLoad } from './$types';
 
 export const prerender = true;
@@ -16,8 +16,11 @@ export const trailingSlash = 'never';
  * whole site chrome in Dutch on the Ukrainian page.
  */
 export const load: LayoutLoad = ({ url }) => {
+	const basePath = resolve('').replace(/\/+$/, '');
 	const pathname =
-		base && url.pathname.startsWith(base) ? url.pathname.slice(base.length) : url.pathname;
+		basePath && url.pathname.startsWith(basePath)
+			? url.pathname.slice(basePath.length)
+			: url.pathname;
 
 	return splitLocale(pathname);
 };
