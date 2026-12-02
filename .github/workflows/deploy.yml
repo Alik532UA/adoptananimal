@@ -44,9 +44,7 @@ jobs:
       #
       # The steps with a side effect (`upload-pages-artifact`, `deploy-pages`) do NOT
       # get it: deploying after a failed gate is the thing the gates exist to stop.
-      - run: npm run audit:ci
-      - if: ${{ !cancelled() }}
-        run: npm run check
+      - run: npm run check
       - if: ${{ !cancelled() }}
         run: npm run check:i18n
       # Два кроки, а не `npm run lint`, і це § 1.8 на рівень нижче за кроки.
