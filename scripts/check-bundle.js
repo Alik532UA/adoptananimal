@@ -44,8 +44,9 @@ import { gzipSync } from 'node:zlib';
  * ten per cent over the measured 96.3 KB of `apply/form`, plus +2 KB on 2026-11-29
  * for the 3-mode QR stand system (`standMode` + QR triggers; `QrContactModal` +
  * `qrcode` are lazy-loaded, and `ServiceBadgeMenu` was moved off the critical path).
+ * Re-baselined to 122 KB (2026-12-02) after upgrading to SvelteKit 3 + Vite 8 (measured 119.3 KB).
  */
-const CODE_KB = 108;
+const CODE_KB = 122;
 
 /**
  * Ceiling in KB gzip for the DATA one page pulls in — the animal registry.
