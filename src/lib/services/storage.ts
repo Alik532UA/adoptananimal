@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { STORAGE_PREFIX } from './storagePrefix';
 
 /**
  * Exported because it is needed outside this module too: the emergency reset
@@ -6,7 +7,7 @@ import { browser } from '$app/env';
  * mean two sources for one name, and they drift silently — the caches would simply
  * go unswept (STORAGE-NAMESPACE-v8 § step 5).
  */
-export const PREFIX = 'adoptananimal_';
+export const PREFIX = STORAGE_PREFIX;
 
 /**
  * Where the facade reports recoverable problems.
@@ -98,11 +99,12 @@ export const storage = {
 	/**
 	 * Gets and parses a JSON value from localStorage.
 	 */
-	getJSON<T>(key: string): T | null {
+	getJSON<T>(key: string, isValid: (value: unknown) => value is T): T | null {
 		const raw = this.get(key);
 		if (raw === null) return null;
 		try {
-			return JSON.parse(raw) as T;
+			const value: unknown = JSON.parse(raw);
+			return isValid(value) ? value : null;
 		} catch {
 			// Corrupt stored data is recoverable — the caller falls back to a default —
 			// but silence here once hid favourites disappearing with no trace at all.

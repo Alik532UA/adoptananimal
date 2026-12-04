@@ -56,26 +56,35 @@
 			// [data-style], so without it border-radius: var(--radius-md) is invalid and
 			// every card, button and input renders square until hydration finishes.
 			(function () {
+				let firstFrame;
+				try {
+					const metadata = document.querySelector('meta[name="theme-first-frame"]');
+					firstFrame = metadata ? JSON.parse(metadata.getAttribute('content') || 'null') : null;
+				} catch {
+					// log-exempt: invalid first-frame metadata is ignored before the app logger exists.
+					return;
+				}
+				if (!firstFrame) return;
+
 				const THEMES = ['dark', 'light-green', 'orange-purple', 'winter'];
 				const STYLES = ['modern', 'minimal', 'playful'];
 				// Темні за ТЛОМ, а не за назвою: `orange-purple` має --color-bg #1a0f2e.
-				const DARK = 'dark';
 				const DARK_SCHEMES = ['dark', 'orange-purple'];
-				const LIGHT = 'light-green';
+				const DEFAULT_THEME = firstFrame.scheme || 'light-green';
 				const root = document.documentElement;
 
 				// The owner's choice, not the system's. See settings.svelte.ts for why this
 				// ignores prefers-color-scheme, and keep the two in step: a mismatch here
 				// changes the palette once on hydration, which is the flicker this script
 				// exists to prevent.
-				let theme = LIGHT;
+				let theme = DEFAULT_THEME;
 				let style = 'playful';
 
 				try {
-					const savedTheme = localStorage.getItem('adoptananimal_theme');
-					const savedStyle = localStorage.getItem('adoptananimal_style');
+					const savedTheme = localStorage.getItem(firstFrame.key);
+					const savedStyle = localStorage.getItem(firstFrame.styleKey);
 
-					theme = THEMES.includes(savedTheme) ? savedTheme : LIGHT;
+					theme = THEMES.includes(savedTheme) ? savedTheme : DEFAULT_THEME;
 					if (STYLES.includes(savedStyle)) style = savedStyle;
 				} catch {
 					// Storage can be unavailable (private mode, blocked cookies). The defaults
@@ -99,7 +108,7 @@
 				// src/lib/services/scrollbar.svelte.ts, which a script in the document head
 				// cannot import. src/lib/services/scrollbar-canon.test.ts fails if they drift.
 				try {
-					const sb = localStorage.getItem('adoptananimal_scrollbarMode') || 'custom';
+					const sb = localStorage.getItem(firstFrame.scrollbarKey) || 'custom';
 					const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 					const wide = window.matchMedia('(min-width: 1100px)').matches;
 					if (fine && (sb === 'custom' || ((sb === 'minimap' || sb === 'minimap-full') && wide))) {

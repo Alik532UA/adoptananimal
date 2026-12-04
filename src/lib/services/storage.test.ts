@@ -156,7 +156,25 @@ describe('storage — localStorage', () => {
 
 		storage.set('cfg', '{зламано');
 
-		expect(storage.getJSON('cfg')).toBeNull();
+		expect(
+			storage.getJSON('cfg', (value): value is string => typeof value === 'string')
+		).toBeNull();
+	});
+
+	it('foreign JSON shape is treated as absent', async () => {
+		vi.stubGlobal('localStorage', makeStorage());
+		const storage = await load();
+		storage.set('cfg', '{"x":"wrong"}');
+
+		expect(
+			storage.getJSON(
+				'cfg',
+				(value): value is { x: number } =>
+					typeof value === 'object' &&
+					value !== null &&
+					typeof (value as { x?: unknown }).x === 'number'
+			)
+		).toBeNull();
 	});
 
 	it('setJSON не кидає на циклічній структурі', async () => {
@@ -178,7 +196,13 @@ describe('storage — localStorage', () => {
 		storage.setJSON('favourites', ['cat_mia']);
 
 		expect(rawKeys(mock)).toEqual([`${PREFIX}favourites`]);
-		expect(storage.getJSON<string[]>('favourites')).toEqual(['cat_mia']);
+		expect(
+			storage.getJSON(
+				'favourites',
+				(value): value is string[] =>
+					Array.isArray(value) && value.every((item) => typeof item === 'string')
+			)
+		).toEqual(['cat_mia']);
 	});
 });
 
@@ -192,6 +216,18 @@ describe('storage.session', () => {
 
 		expect(rawKeys(mock)).toEqual([`${PREFIX}logs`]);
 		expect(storage.session.get('logs')).toBe('[]');
+	});
+
+	it('clear() removes only this project’s session keys', async () => {
+		const mock = makeStorage();
+		vi.stubGlobal('sessionStorage', mock);
+		const storage = await load();
+		mock.setItem(`${PREFIX}logs`, '[]');
+		mock.setItem('anotherapp_session', 'keep');
+
+		storage.session.clear();
+
+		expect(rawKeys(mock)).toEqual(['anotherapp_session']);
 	});
 
 	it('remove() працює за тим самим префіксом', async () => {
@@ -259,7 +295,9 @@ describe('storage під час prerender', () => {
 
 		expect(storage.get('theme')).toBeNull();
 		expect(storage.set('theme', 'dark')).toBe(false);
-		expect(storage.getJSON('theme')).toBeNull();
+		expect(
+			storage.getJSON('theme', (value): value is string => typeof value === 'string')
+		).toBeNull();
 		expect(storage.setJSON('theme', { a: 1 })).toBe(false);
 		expect(() => storage.remove('theme')).not.toThrow();
 		expect(() => storage.clear()).not.toThrow();

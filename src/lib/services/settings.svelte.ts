@@ -1,11 +1,21 @@
 import { browser } from '$app/env';
-import { storage } from '#lib/services/storage.ts';
+import { PREFIX, storage } from '#lib/services/storage.ts';
 import { logService } from '#lib/services/logService.svelte.ts';
 
 import { DEFAULT_LOCALE, isLocale, type Locale } from '#lib/i18n/locales.ts';
 
 export type Theme = 'dark' | 'light-green' | 'orange-purple' | 'winter';
 export type SiteStyle = 'modern' | 'minimal' | 'playful';
+export const DEFAULT_THEME: Theme = 'light-green';
+
+export function themeFirstFrame(prefix = PREFIX) {
+	return {
+		key: `${prefix}theme`,
+		scheme: DEFAULT_THEME,
+		styleKey: `${prefix}style`,
+		scrollbarKey: `${prefix}scrollbarMode`
+	};
+}
 export type { Locale };
 
 /**
@@ -72,7 +82,11 @@ class Settings {
 			}
 
 			// Favorites
-			const savedFavs = storage.getJSON<string[]>('favorites');
+			const savedFavs = storage.getJSON(
+				'favorites',
+				(value): value is string[] =>
+					Array.isArray(value) && value.every((item) => typeof item === 'string')
+			);
 			if (savedFavs) {
 				this.favorites = savedFavs;
 				logService.info('storage', `Loaded ${this.favorites.length} favorites`);

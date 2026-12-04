@@ -44,7 +44,11 @@ function normalizeVote(rawVote: unknown): Vote | null {
  * the item is gone from the list, so there is nothing left to unmark.
  */
 function readMarks(): Record<string, Mark> {
-	const raw = storage.getJSON<unknown>(STORAGE_KEY);
+	const raw = storage.getJSON(
+		STORAGE_KEY,
+		(value): value is Record<string, unknown> =>
+			typeof value === 'object' && value !== null && !Array.isArray(value)
+	);
 	if (typeof raw !== 'object' || raw === null) return {};
 
 	const known = new Set(ALL_BETA_CHECKS.map((check) => check.id));

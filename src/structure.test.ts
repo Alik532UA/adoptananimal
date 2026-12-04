@@ -67,7 +67,8 @@ const OVERSIZED: Record<string, number> = {
 	'src/lib/components/ui/Minimap.svelte': 381,
 	'src/lib/components/apply/ApplyForm.svelte': 360,
 	'src/lib/components/animal/AnimalCard.svelte': 338,
-	'src/routes/+layout.svelte': 338,
+	// One SSR metadata line supplies the current prefix to the first-frame script.
+	'src/routes/+layout.svelte': 339,
 	'src/lib/components/ui/Carousel.svelte': 309
 };
 

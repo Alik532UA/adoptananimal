@@ -48,7 +48,9 @@ describe('§ 8.2 — the first-frame script duplicates the controller', () => {
 	);
 
 	it('the default mode matches in both places', () => {
-		const html = APP_HTML.match(/scrollbarMode'\)\s*\|\|\s*'([a-z-]+)'/);
+		const html = APP_HTML.match(
+			/localStorage\.getItem\(firstFrame\.scrollbarKey\)\s*\|\|\s*'([a-z-]+)'/
+		);
 		const ts = CONTROLLER.match(/mode\s*=\s*\$state<ScrollbarMode>\('([a-z-]+)'\)/);
 		expect(html?.[1], 'no default found in app.html').toBeTruthy();
 		expect(ts?.[1], 'no default found in the controller').toBeTruthy();
@@ -56,10 +58,11 @@ describe('§ 8.2 — the first-frame script duplicates the controller', () => {
 	});
 
 	it('the storage key carries the project prefix in both places', () => {
-		// The controller goes through the storage facade, which prefixes for it; the
-		// inline script reaches localStorage directly and has to spell it out. A
-		// mismatch means the first frame reads a key nothing ever writes.
-		expect(APP_HTML).toContain("localStorage.getItem('adoptananimal_scrollbarMode')");
+		// The controller goes through the facade; the inline script reads a key supplied
+		// by SSR so the active environment prefix is the same in both places.
+		const layout = read('src/routes/+layout.svelte');
+		expect(APP_HTML).toContain('firstFrame.scrollbarKey');
+		expect(layout).toContain('JSON.stringify(themeFirstFrame())');
 		expect(CONTROLLER).toContain("storage.get('scrollbarMode')");
 	});
 });
