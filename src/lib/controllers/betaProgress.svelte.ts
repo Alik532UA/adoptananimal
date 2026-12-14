@@ -111,6 +111,11 @@ class BetaProgress {
 		return Object.values(this.marks).filter((mark) => mark.version === __APP_VERSION__).length;
 	}
 
+	/** Marks from earlier builds: visible on items, excluded from current progress (§ 3.1). */
+	get staleCount(): number {
+		return Object.values(this.marks).filter((mark) => mark.version !== __APP_VERSION__).length;
+	}
+
 	get total(): number {
 		return ALL_BETA_CHECKS.length;
 	}

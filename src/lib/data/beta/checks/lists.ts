@@ -32,6 +32,14 @@ export const listChecks: readonly BetaCheck[] = [
 			uk: 'Виберіть фільтр і перезавантажте сторінку. Фільтр мусить лишитися застосованим, а в адресі — залишитися його назва.',
 			en: 'Pick a filter and reload the page. The filter must still be applied, and its name must still be in the address.'
 		},
+		steps: {
+			uk: [
+				'У розділі «Коти» або «Собаки» натисніть будь-який фільтр, наприклад «Самець»',
+				'Перезавантажте сторінку'
+			],
+			en: ['In the «Cats» or «Dogs» section, press any filter such as «Male»', 'Reload the page']
+		},
+		testid: 'filter-gender-male-btn',
 		coverage: 'covered',
 		test: 'tests/journey.spec.ts'
 	},

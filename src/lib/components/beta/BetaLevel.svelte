@@ -25,16 +25,7 @@
 			<span class="level__count">{checks.length}</span>
 		</h2>
 
-		{#if coverage === 'covered'}
-			<!-- § 3: this level is the control group. A failure here is a report about the
-				 test, not about the site — and that is worse news than an ordinary bug,
-				 because it devalues every green run until someone looks at it. -->
-			<p class="level__note">
-				{locale === 'uk'
-					? 'Якщо тут щось не працює — це помилка тесту, і вона важливіша за звичайний баг.'
-					: 'If something here does not work, that is a defect in the test — more important than an ordinary bug.'}
-			</p>
-		{/if}
+		<p class="level__note">{pick(BETA_UI.levelHints[coverage], locale)}</p>
 
 		<ul class="level__list">
 			{#each checks as check, index (check.id)}

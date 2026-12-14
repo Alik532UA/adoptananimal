@@ -79,9 +79,21 @@ const SHELL_PAGES = new Set(['404.html']);
  * actually use would become the least covered one in the build (§ 5.5).
  */
 const HIDDEN_ROUTES = (() => {
+	const hiddenJson = JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf-8'));
 	const source = readFileSync('src/lib/config.ts', 'utf-8');
 	const list = source.match(/HIDDEN_ROUTES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '';
-	const routes = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+	const routes = list
+		.split(',')
+		.map((item) => item.trim())
+		.filter(Boolean)
+		.map((item) => {
+			const lit = item.match(/^['"]([^'"]+)['"]$/);
+			if (lit) return lit[1];
+			const tpl = item.match(/^`\/\$\{hiddenRoutes\.(\w+)\}`$/);
+			if (tpl && typeof hiddenJson[tpl[1]] === 'string') return `/${hiddenJson[tpl[1]]}`;
+			console.error(`Unsupported HIDDEN_ROUTES entry in src/lib/config.ts: ${item}`);
+			process.exit(1);
+		});
 	if (routes.length === 0) {
 		console.error('HIDDEN_ROUTES could not be read from src/lib/config.ts — this check is dead.');
 		process.exit(1);

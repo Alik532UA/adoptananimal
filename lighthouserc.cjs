@@ -25,9 +25,20 @@ const { readFileSync } = require('node:fs');
  * dead check, not an empty list, so it throws instead of quietly asserting nothing.
  */
 const HIDDEN_ROUTES = (() => {
+	const hiddenJson = JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf-8'));
 	const source = readFileSync('src/lib/config.ts', 'utf-8');
 	const list = source.match(/HIDDEN_ROUTES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '';
-	const routes = [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+	const routes = list
+		.split(',')
+		.map((item) => item.trim())
+		.filter(Boolean)
+		.map((item) => {
+			const lit = item.match(/^['"]([^'"]+)['"]$/);
+			if (lit) return lit[1];
+			const tpl = item.match(/^`\/\$\{hiddenRoutes\.(\w+)\}`$/);
+			if (tpl && typeof hiddenJson[tpl[1]] === 'string') return `/${hiddenJson[tpl[1]]}`;
+			throw new Error(`Unsupported HIDDEN_ROUTES entry in src/lib/config.ts: ${item}`);
+		});
 	if (routes.length === 0) {
 		throw new Error('HIDDEN_ROUTES could not be read from src/lib/config.ts — this gate is dead');
 	}

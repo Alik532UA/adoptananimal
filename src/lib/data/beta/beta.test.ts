@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_BETA_CHECKS, BETA_TABS, BETA_UNCOVERED_ROUTES } from './tabs';
+import { HIDDEN_ROUTES } from '#lib/config.ts';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import { LOCALES } from '#lib/i18n/locales.ts';
 
 /**
@@ -33,10 +35,8 @@ import { LOCALES } from '#lib/i18n/locales.ts';
  * Правила § 8 говорять про те, що є на ЦІЙ сторінці: `beta-lang-btn`,
  * знайдений у чужому компоненті, нічого не довів би.
  */
-const PAGE_SOURCE = readFileSync(
-	'src/routes/[[lang=lang]]/beta-test-checklists/+page.svelte',
-	'utf8'
-);
+const PAGE_PATH = `src/routes/[[lang=lang]]/${hiddenRoutes.betaChecklist}/+page.svelte`;
+const PAGE_SOURCE = readFileSync(PAGE_PATH, 'utf8');
 const ROW_SOURCE = readFileSync('src/lib/components/beta/BetaCheckRow.svelte', 'utf8');
 
 const walk = (dir: string, out: string[] = []): string[] => {
@@ -150,6 +150,13 @@ describe('чеклист бета-тестування', () => {
 		expect(matchers.length, 'локаторів не знайдено — резолвер шукає не там').toBeGreaterThan(40);
 	});
 
+	it('сторінка чеклиста є і прихована через hidden-routes.json (§ 4.1)', () => {
+		const route = `/${hiddenRoutes.betaChecklist}`;
+		expect(existsSync(PAGE_PATH)).toBe(true);
+		expect(HIDDEN_ROUTES).toContain(route);
+		expect(BETA_UNCOVERED_ROUTES).toContain(route);
+	});
+
 	it('кожен маршрут заявлений рівно однією вкладкою (§ 5.1)', () => {
 		const claimed = new Map<string, string[]>();
 		for (const tab of BETA_TABS) {
@@ -180,8 +187,14 @@ describe('чеклист бета-тестування', () => {
 	});
 
 	it('пункт, що просить натиснути, називає локатор (§ 5.3)', () => {
+		const PRESS_UK = /натисн|тисніть|торкн|клацн|клікн|оберіть|виберіть/i;
+		const PRESS_EN = /\b(press|click|tap|select|choose|pick)\b/i;
+		const ukBody = (c: (typeof ALL_BETA_CHECKS)[number]) =>
+			[c.text.uk, ...(c.steps?.uk ?? [])].join(' ');
+		const enBody = (c: (typeof ALL_BETA_CHECKS)[number]) =>
+			[c.text.en, ...(c.steps?.en ?? [])].join(' ');
 		const naked = ALL_BETA_CHECKS.filter(
-			(check) => /натисн/i.test(check.text.uk) && !check.testid
+			(check) => (PRESS_UK.test(ukBody(check)) || PRESS_EN.test(enBody(check))) && !check.testid
 		).map((check) => check.id);
 		expect(naked, `неперевірний за побудовою: ${naked.join(', ')}`).toEqual([]);
 	});
@@ -246,6 +259,36 @@ describe('чеклист бета-тестування', () => {
 			(check) => internals.test(check.text.uk) || internals.test(check.text.en)
 		).map((check) => check.id);
 		expect(leaked, `внутрішні назви в тексті: ${leaked.join(', ')}`).toEqual([]);
+	});
+
+	it('кроки виконання валідні, парні й без внутрішніх назв (§ 2.1)', () => {
+		const internals = /data-testid|\$state|\$derived|\.svelte|\.ts\b|localStorage|синглтон/i;
+		const bad: string[] = [];
+		for (const check of ALL_BETA_CHECKS) {
+			if (!check.steps) continue;
+			if (check.steps.uk.length === 0 || check.steps.uk.length !== check.steps.en.length) {
+				bad.push(`${check.id}: порожні чи непарні кроки`);
+			}
+			if (check.steps.uk.some((s) => !s.trim()) || check.steps.en.some((s) => !s.trim())) {
+				bad.push(`${check.id}: порожній крок`);
+			}
+			if (check.steps.uk.some((s) => !/[Ѐ-ӿ]/.test(s))) {
+				bad.push(`${check.id}: крок uk не українською`);
+			}
+			if (check.steps.en.some((s) => /[Ѐ-ӿ]/.test(s))) {
+				bad.push(`${check.id}: кирилиця в англійському кроці`);
+			}
+			if ([...check.steps.uk, ...check.steps.en].some((s) => /^\s*\d+[.)]/.test(s))) {
+				bad.push(`${check.id}: номер у кроці`);
+			}
+			if (check.steps.uk.some((s) => /[Ѐ-ӿ]['ʼ‘][Ѐ-ӿ]/.test(s))) {
+				bad.push(`${check.id}: не U+2019 у кроці`);
+			}
+			if ([...check.steps.uk, ...check.steps.en].some((s) => internals.test(s))) {
+				bad.push(`${check.id}: внутрішня назва в кроці`);
+			}
+		}
+		expect(bad, bad.join('\n')).toEqual([]);
 	});
 
 	it('у кожної вкладки є пункт для людини і пункт-межа (§ 5.4, § 2.3)', () => {

@@ -168,6 +168,7 @@ describe('beta progress', () => {
 		});
 
 		expect(betaProgress.markedOnThisVersion, 'a stale mark was counted').toBe(1);
+		expect(betaProgress.staleCount, 'stale marks from other builds were not counted').toBe(1);
 		expect(betaProgress.total).toBe(ALL_BETA_CHECKS.length);
 	});
 

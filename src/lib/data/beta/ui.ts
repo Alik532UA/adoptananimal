@@ -47,6 +47,20 @@ export const BETA_UI = {
 			en: 'Covered by a test — the control group'
 		}
 	},
+	levelHints: {
+		manual: {
+			uk: 'Машина цього не побачить. Починайте звідси.',
+			en: 'A machine cannot see this. Start here.'
+		},
+		testable: {
+			uk: 'Ці перевірки можна автоматизувати, але тестів ще немає — перевіряйте після першого рівня.',
+			en: 'These can be automated, though no test exists yet — check after the first level.'
+		},
+		covered: {
+			uk: 'Якщо тут щось не працює — це помилка тесту, і вона важливіша за звичайний баг.',
+			en: 'If something here does not work, that is a defect in the test — more important than an ordinary bug.'
+		}
+	},
 	votes: {
 		ok: { uk: 'Працює', en: 'Works' },
 		fail: { uk: 'Не працює', en: 'Does not work' },
@@ -56,6 +70,14 @@ export const BETA_UI = {
 	stale: {
 		uk: 'позначено на іншій версії',
 		en: 'marked on another version'
+	},
+	staleCount: {
+		uk: 'з іншої збірки',
+		en: 'from other builds'
+	},
+	emptyTab: {
+		uk: 'тут поки нічого',
+		en: 'nothing here yet'
 	},
 	progress: { uk: 'Позначено на цій версії', en: 'Marked on this version' },
 	copy: { uk: 'Скопіювати звіт', en: 'Copy report' },

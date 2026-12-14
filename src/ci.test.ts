@@ -244,14 +244,25 @@ describe('CI', () => {
 			"readFileSync('src/lib/config.ts'"
 		);
 
-		const routes = JSON.parse(
-			readFileSync(join(ROOT, 'src/lib/config.ts'), 'utf8')
-				.match(/HIDDEN_ROUTES\s*=\s*\[([^\]]*)\]/)?.[1]
-				.replace(/'/g, '"')
-				.replace(/,\s*$/, '')
-				.replace(/^/, '[')
-				.replace(/$/, ']') ?? '[]'
-		) as string[];
+		const hiddenJson = JSON.parse(
+			readFileSync(join(ROOT, 'src/lib/i18n/hidden-routes.json'), 'utf8')
+		) as Record<string, string>;
+		const list =
+			readFileSync(join(ROOT, 'src/lib/config.ts'), 'utf8').match(
+				/HIDDEN_ROUTES\s*=\s*\[([^\]]*)\]/
+			)?.[1] ?? '';
+		const routes = list
+			.split(',')
+			.map((item) => item.trim())
+			.filter(Boolean)
+			.map((item) => {
+				const lit = item.match(/^['"]([^'"]+)['"]$/);
+				if (lit) return lit[1];
+				const tpl = item.match(/^`\/\$\{hiddenRoutes\.(\w+)\}`$/);
+				if (tpl && typeof hiddenJson[tpl[1]] === 'string') return `/${hiddenJson[tpl[1]]}`;
+				return '';
+			})
+			.filter(Boolean);
 		expect(routes.length, 'HIDDEN_ROUTES не прочитано — перевірка мертва').toBeGreaterThan(0);
 
 		// Дзеркальна половина: жоден із маршрутів не виписаний у конфізі рядком.

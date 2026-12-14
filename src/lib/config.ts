@@ -1,4 +1,5 @@
 import { localeSegment, type Locale } from '#lib/i18n/locales.ts';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import type { SiblingId } from '#lib/siblings.ts';
 import type { TranslationKey } from '#lib/i18n/translations/en.ts';
 import type { ScrollbarMode } from '#lib/services/scrollbar.svelte.ts';
@@ -48,7 +49,7 @@ export const SITE_BASE = __BASE_PATH__;
  * public and the address works for anyone who types it. It is kept out of the index so
  * a search for an animal does not land on a page for testers.
  */
-export const HIDDEN_ROUTES = ['/apply/form', '/beta-test-checklists'] as const;
+export const HIDDEN_ROUTES = ['/apply/form', `/${hiddenRoutes.betaChecklist}`] as const;
 
 export const isHiddenRoute = (path: string): boolean =>
 	(HIDDEN_ROUTES as readonly string[]).includes(path);

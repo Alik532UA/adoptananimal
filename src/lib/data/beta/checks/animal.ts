@@ -71,6 +71,17 @@ export const animalChecks: readonly BetaCheck[] = [
 			uk: 'Прочитайте розповідь тварини українською, потім німецькою. Обидві мусять бути про цю саму тварину — переплутаних історій бути НЕ мусить.',
 			en: 'Read the animal’s story in Ukrainian, then in German. Both must be about this same animal — no swapped stories.'
 		},
+		steps: {
+			uk: [
+				'Відкрийте сторінку будь-якої тварини й прочитайте блок «Моя історія» українською',
+				'У шапці натисніть кнопку мови й оберіть «Deutsch», після чого знову перегляньте історію'
+			],
+			en: [
+				'Open any animal page and read the story in Ukrainian',
+				'Press the language button in the header, select «Deutsch», and read the story again'
+			]
+		},
+		testid: 'lang-toggle-btn',
 		negative: true,
 		coverage: 'manual'
 	},

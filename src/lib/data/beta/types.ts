@@ -25,6 +25,11 @@ export interface Localized {
 	en: string;
 }
 
+export interface LocalizedSteps {
+	uk: string[];
+	en: string[];
+}
+
 /** Whether a machine can check this item, and what it costs a person if it cannot. */
 export type Coverage = 'manual' | 'testable' | 'covered';
 
@@ -63,6 +68,12 @@ export type BetaCheck = {
 	 * correctly» is not a consequence, «the count above the heart goes up by one» is.
 	 */
 	text: Localized;
+
+	/**
+	 * Test-case steps for checks that span multiple actions or hidden UI
+	 * (submenus, settings, modals, another screen, or a second device) (§ 2.1).
+	 */
+	steps?: LocalizedSteps;
 
 	/**
 	 * Required wherever the text says «press» (§ 5.3), and the invariant enforces it.

@@ -144,6 +144,12 @@
 				{betaProgress.markedOnThisVersion} / {betaProgress.total}
 			</strong>
 
+			{#if betaProgress.staleCount > 0}
+				<span class="beta__stale-count" data-testid="beta-stale-count-text">
+					({pick(BETA_UI.staleCount, locale)}: {betaProgress.staleCount})
+				</span>
+			{/if}
+
 			<!--
 				Версія була видима й доти — не було ЛОКАТОРА (§ 8.5.1,
 				`BETA-VERSION-VISIBLE`). Це не формальність: підказка «позначено на
@@ -226,14 +232,20 @@
 		{/if}
 
 		<div class="beta__levels">
-			{#each byLevel as level, index (level.coverage)}
-				<BetaLevel
-					coverage={level.coverage}
-					checks={level.checks}
-					offset={offsetOf(index)}
-					{locale}
-				/>
-			{/each}
+			{#if tab.checks.length === 0}
+				<p class="beta__empty" data-testid="beta-empty-tab-text">
+					{pick(BETA_UI.emptyTab, locale)}
+				</p>
+			{:else}
+				{#each byLevel as level, index (level.coverage)}
+					<BetaLevel
+						coverage={level.coverage}
+						checks={level.checks}
+						offset={offsetOf(index)}
+						{locale}
+					/>
+				{/each}
+			{/if}
 		</div>
 
 		<div class="beta__actions">
@@ -358,9 +370,15 @@
 		border-color: var(--color-primary);
 	}
 
-	.beta__version {
+	.beta__version,
+	.beta__stale-count {
 		color: var(--color-text-muted);
 		font-size: 0.85rem;
+	}
+
+	.beta__empty {
+		color: var(--color-text-muted);
+		font-style: italic;
 	}
 
 	/*

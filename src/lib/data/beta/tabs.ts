@@ -1,7 +1,9 @@
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import type { BetaTab } from './types';
 import { animalChecks } from './checks/animal';
 import { applyChecks } from './checks/apply';
 import { commonChecks } from './checks/common';
+import { commonExtraChecks } from './checks/commonExtras';
 import { favoriteChecks } from './checks/favorites';
 import { homeChecks } from './checks/home';
 import { listChecks } from './checks/lists';
@@ -27,7 +29,7 @@ export const BETA_TABS: readonly BetaTab[] = [
 		id: 'common',
 		title: { uk: 'Спільне для сайту', en: 'Shared across the site' },
 		routes: [],
-		checks: commonChecks
+		checks: [...commonChecks, ...commonExtraChecks]
 	},
 	{
 		id: 'home',
@@ -69,7 +71,7 @@ export const BETA_TABS: readonly BetaTab[] = [
  * by accident. The checklist does not check itself — an item about the page the tester
  * is standing on would be answered by the act of reading it.
  */
-export const BETA_UNCOVERED_ROUTES: readonly string[] = ['/beta-test-checklists'];
+export const BETA_UNCOVERED_ROUTES: readonly string[] = [`/${hiddenRoutes.betaChecklist}`];
 
 /** Every check of every tab, flat — for the report and for the invariants. */
 export const ALL_BETA_CHECKS = BETA_TABS.flatMap((tab) => tab.checks);
