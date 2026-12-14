@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, blockAnalytics } from './fixtures';
 
 /**
@@ -109,11 +111,17 @@ test.describe('the featured carousel', () => {
 	};
 
 	test('shows every animal, mixed, with no three of a kind in a row', async ({ page }) => {
+		const animalFiles = readdirSync('src/lib/data/animals').filter((f) => f.endsWith('.ts'));
+		const availableCount = animalFiles.filter((f) =>
+			/isAdopted:\s*false\b/.test(readFileSync(join('src/lib/data/animals', f), 'utf8'))
+		).length;
+
 		await page.goto('/');
 		const cards = await order(page);
 
 		// Everyone still looking for a home, plus a few who found one.
-		expect(cards.length).toBeGreaterThan(30);
+		expect(cards.filter((c) => !c.adopted).length).toBe(availableCount);
+		expect(cards.length).toBeGreaterThanOrEqual(availableCount);
 		expect(new Set(cards.map((c) => c.slug)).size).toBe(cards.length);
 
 		// A shelter that shows nothing but successes reads as an archive.
