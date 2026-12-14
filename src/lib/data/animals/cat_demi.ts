@@ -4,7 +4,7 @@ export const summary: AnimalSummary = {
 	slug: 'demi',
 	name: 'DEMI',
 	type: 'cat',
-	isAdopted: false,
+	isAdopted: true,
 	gender: {
 		en: 'female (spayed)',
 		uk: 'самка (стерилізована)',

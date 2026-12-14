@@ -4,7 +4,7 @@ export const summary: AnimalSummary = {
 	slug: 'thea',
 	name: 'THEA',
 	type: 'dog',
-	isAdopted: false,
+	isAdopted: true,
 	gender: {
 		en: 'female (spayed)',
 		uk: 'самка (стерилізована)',

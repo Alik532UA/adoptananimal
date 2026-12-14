@@ -4,7 +4,7 @@ export const summary: AnimalSummary = {
 	slug: 'fluffy',
 	name: 'FLUFFY',
 	type: 'cat',
-	isAdopted: false,
+	isAdopted: true,
 	gender: {
 		en: 'male (castrated)',
 		uk: 'самець (кастрований)',
